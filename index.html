@@ -1,0 +1,1331 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f3d39">
+<meta name="description" content="Apprendre à interpréter le rythme cardiaque fœtal : leçons, tracés, quiz et cas cliniques. Pr Mamour GUEYE.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RCF pratique">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>RCF en pratique</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout : appli mobile d'abord. En-tête collant + barre d'onglets en bas sur téléphone, onglets en haut sur ordinateur.
+   Le papier du cardiotocographe (quadrillage rose, encre sombre) est l'élément signature. */
+:root{
+  --bg:#f3f5f4; --surface:#ffffff; --surface-2:#e8eeec; --ink:#152422; --muted:#566763; --line:#d3dcd9;
+  --accent:#0b6b5f; --accent-ink:#ffffff; --accent-soft:#d6ece8;
+  --paper:#fdf1ef; --grid:#f0cdc9; --grid-strong:#e2a39d; --trace:#1b1f3b; --toco:#3d3f63; --band:rgba(11,107,95,.07); --note:#9c2b23;
+  --ok:#22783a; --ok-soft:#dcf0e1; --warn:#9a5a00; --warn-soft:#fbecd2; --bad:#b0261c; --bad-soft:#f8dedb;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Source Sans 3","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1514; --surface:#162120; --surface-2:#1d2b29; --ink:#e4ecea; --muted:#9db0ac; --line:#2b3b38;
+  --accent:#4cc0ad; --accent-ink:#06201c; --accent-soft:#173a35;
+  --paper:#1d1a1e; --grid:#3a2a2e; --grid-strong:#5a3b40; --trace:#f2f0f6; --toco:#c9c6dc; --band:rgba(76,192,173,.08); --note:#ff8f84;
+  --ok:#6fd38a; --ok-soft:#173523; --warn:#f2b45a; --warn-soft:#3a2b12; --bad:#ff8a80; --bad-soft:#3d1c19;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1514; --surface:#162120; --surface-2:#1d2b29; --ink:#e4ecea; --muted:#9db0ac; --line:#2b3b38;
+  --accent:#4cc0ad; --accent-ink:#06201c; --accent-soft:#173a35;
+  --paper:#1d1a1e; --grid:#3a2a2e; --grid-strong:#5a3b40; --trace:#f2f0f6; --toco:#c9c6dc; --band:rgba(76,192,173,.08); --note:#ff8f84;
+  --ok:#6fd38a; --ok-soft:#173523; --warn:#f2b45a; --warn-soft:#3a2b12; --bad:#ff8a80; --bad-soft:#3d1c19;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+h1,h2,h3{font-family:var(--f-display);line-height:1.15;text-wrap:balance;margin:0;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(1.8rem,5vw,2.6rem)}
+h2{font-size:1.45rem}
+h3{font-size:1.15rem}
+p{margin:0}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.mono,.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* En-tête */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:20px;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--f-display);font-weight:700;font-size:1.1rem;white-space:nowrap}
+.brand svg{flex:none}
+.tabs-top{display:flex;gap:4px;margin-left:auto}
+.tabs-top a{text-decoration:none;color:var(--muted);padding:8px 12px;border-radius:8px;font-weight:600;font-size:.95rem}
+.tabs-top a[aria-current="page"]{color:var(--accent);background:var(--accent-soft)}
+.tabs-top a:hover{color:var(--ink)}
+.tabs-bot{display:none}
+@media (max-width:760px){
+  .tabs-top{display:none}
+  .tabs-bot{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);
+    padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+  .tabs-bot a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 7px;text-decoration:none;color:var(--muted);font-size:.72rem;font-weight:600}
+  .tabs-bot a svg{width:22px;height:22px}
+  .tabs-bot a[aria-current="page"]{color:var(--accent)}
+  main{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px)) !important}
+}
+
+main{max-width:1040px;margin:0 auto;padding-block:24px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.stack{display:flex;flex-direction:column;gap:16px}
+.stack-lg{display:flex;flex-direction:column;gap:28px}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.lead{font-size:1.1rem;color:var(--muted);max-width:62ch}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+.prose{display:flex;flex-direction:column;gap:14px;min-width:0}
+.prose>p,.prose>ul,.prose>ol,.prose>h3{max-width:68ch}
+.prose>.terrain,.prose>.tbl-wrap{max-width:820px}
+.prose ul,.prose ol{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:6px}
+.prose h3{margin-top:10px}
+.prose strong{font-weight:700}
+
+/* Cartes et listes */
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;min-width:0}
+a.card{text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:6px;transition:border-color .15s}
+a.card:hover{border-color:var(--accent)}
+.card h3{font-size:1.05rem}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.82rem;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:.78rem;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.acc{background:var(--accent-soft);color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.spread{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:9px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.back{display:inline-flex;gap:6px;align-items:center;text-decoration:none;font-weight:600;color:var(--muted);font-size:.95rem}
+.back:hover{color:var(--ink)}
+
+/* Accueil */
+.hero{display:grid;gap:22px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
+@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.stats{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;text-decoration:none;color:inherit}
+.stat b{display:block;font-family:var(--f-mono);font-size:1.35rem;font-variant-numeric:tabular-nums}
+.stat span{font-size:.85rem;color:var(--muted)}
+.bar{height:5px;background:var(--surface-2);border-radius:5px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:5px}
+.path{counter-reset:p;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.path a{counter-increment:p;display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.path a::before{content:counter(p);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-family:var(--f-mono);font-weight:500}
+.path a:hover{border-color:var(--accent)}
+.note{border-left:4px solid var(--warn);background:var(--warn-soft);padding:12px 14px;border-radius:0 8px 8px 0;font-size:.95rem}
+.note.info{border-color:var(--accent);background:var(--accent-soft)}
+
+/* Tracé CTG */
+figure.ctg{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ctg-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--grid-strong);border-radius:8px;background:var(--paper)}
+.ctg-scroll svg{display:block}
+.ctg-scroll .lm{fill:var(--muted);font-family:var(--f-mono)} .ctg-scroll .lb{fill:var(--muted);font-family:var(--f-body)} .ctg-scroll .ln{fill:var(--note);font-family:var(--f-body)} .ctg-scroll .li{fill:var(--ink);font-family:var(--f-mono)}
+figure.ctg figcaption{font-size:.88rem;color:var(--muted)}
+.ctg-hint{font-size:.78rem;color:var(--muted)}
+@media (min-width:900px){.ctg-hint{display:none}}
+
+/* Lecture d'une leçon */
+.lesson-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.keybox{background:var(--accent-soft);border-radius:var(--r);padding:16px 18px}
+.keybox h3{color:var(--accent);margin-bottom:8px;font-size:1rem;text-transform:uppercase;letter-spacing:.06em}
+.keybox ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.terrain{border:1px dashed var(--accent);border-radius:var(--r);padding:14px 16px;background:var(--surface)}
+.terrain h3{font-size:1rem;margin-bottom:6px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-family:var(--f-display);font-weight:700;background:var(--surface-2)}
+tr:last-child td{border-bottom:none}
+td.c-ok{border-top:3px solid var(--ok)} td.c-warn{border-top:3px solid var(--warn)} td.c-bad{border-top:3px solid var(--bad)}
+.figo th.c-ok{color:var(--ok)} .figo th.c-warn{color:var(--warn)} .figo th.c-bad{color:var(--bad)}
+
+/* Quiz et cas */
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:14px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:9px;padding:12px 14px;cursor:pointer;min-height:48px;line-height:1.4}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.fb{border-radius:9px;padding:12px 14px;font-size:.96rem}
+.fb.ok{background:var(--ok-soft)} .fb.bad{background:var(--bad-soft)} .fb.info{background:var(--surface-2)}
+.fb b.t{display:block;margin-bottom:2px}
+.fb.ok b.t{color:var(--ok)} .fb.bad b.t{color:var(--bad)}
+.progress{display:flex;gap:4px}
+.progress i{flex:1;height:5px;border-radius:5px;background:var(--surface-2)}
+.progress i.on{background:var(--accent)}
+.progress i.ok{background:var(--ok)} .progress i.bad{background:var(--bad)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;cursor:pointer;font-size:.92rem;min-height:38px}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
+.chip.right{border-color:var(--ok);background:var(--ok-soft);color:var(--ok);font-weight:700}
+.chip.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--bad);text-decoration:line-through}
+.field{display:flex;flex-direction:column;gap:8px;padding-block:12px;border-top:1px solid var(--line)}
+.field:first-child{border-top:none;padding-top:0}
+.field>b{font-size:.95rem}
+.scene{background:var(--surface-2);border-radius:9px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.setting{display:inline-flex;gap:6px;align-items:center;font-size:.85rem;font-weight:700;color:var(--accent)}
+.score-big{font-family:var(--f-mono);font-size:3rem;line-height:1;font-variant-numeric:tabular-nums}
+.check-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.check-list label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+.check-list input{margin-top:5px;width:18px;height:18px;accent-color:var(--accent);flex:none}
+.timer{font-family:var(--f-mono);font-size:2.4rem;font-variant-numeric:tabular-nums}
+.rule{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.rule div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 8px;font-size:.86rem;line-height:1.35}
+.rule div b{display:block;font-family:var(--f-mono);font-size:1.15rem;color:var(--accent)}
+.rule div.on{border-color:var(--accent);background:var(--accent-soft)}
+@media (max-width:560px){.rule{grid-template-columns:minmax(0,1fr)}.rule div{display:flex;gap:12px;align-items:baseline}.rule div b{flex:none;width:58px}}
+.cover{display:grid;place-items:center;min-height:70vh}
+.cover-in{display:flex;flex-direction:column;gap:18px;max-width:760px;width:100%;min-width:0}
+.cover-title{font-size:clamp(2.4rem,8vw,4rem)}
+.cover-sub{font-size:1.15rem;color:var(--muted);max-width:56ch}
+.author{display:flex;flex-direction:column;gap:2px;border-left:4px solid var(--accent);padding:4px 0 4px 16px;overflow-wrap:anywhere}
+.author b{font-family:var(--f-display);font-size:1.2rem}
+.author span.mono{user-select:all;margin-top:4px}
+.ladder{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-width:68ch}
+.ladder li{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+.ladder li b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-family:var(--f-display);font-size:1.05rem}
+.ladder li:nth-child(5) b,.ladder li:nth-child(6) b{background:var(--bad-soft);color:var(--bad)}
+table.mnemo th{width:76px;font-size:1.05rem;color:var(--accent);background:var(--accent-soft)}
+
+/* Couverture façon livre de poche (11 × 18 cm). Un seul look, identique en clair et en sombre. */
+.cover2{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:40px;align-items:center;padding-block:10px 20px}
+@media (max-width:760px){.cover2{grid-template-columns:minmax(0,1fr);gap:22px}}
+.cover2-side{max-width:46ch}
+.book{--paper:#fbefe9;--grid:#efcfc6;--grid-strong:#dfa69a;--trace:#13202a;--toco:#3b4552;--band:rgba(13,59,55,.08);--muted:#6d5f5b;--note:#9c2b23;
+  aspect-ratio:11/18;width:100%;position:relative;overflow:hidden;
+  background:#0f3d39;color:#eef3f1;border-radius:3px 9px 9px 3px;padding:7cqw 7cqw 6cqw 10cqw;
+  display:flex;flex-direction:column;gap:3.6cqw;
+  box-shadow:inset 9px 0 10px -6px rgba(0,0,0,.55),0 22px 40px -16px rgba(5,20,18,.55),0 2px 6px rgba(5,20,18,.25)}
+.book-wrap{container-type:inline-size;width:min(100%,380px);margin-inline:auto}
+.book::before{content:"";position:absolute;left:4.2cqw;top:0;bottom:0;width:1px;background:rgba(255,255,255,.14)}
+.book-top{display:flex;justify-content:space-between;gap:8px;font-size:2.9cqw;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#9fd3c9;border-bottom:1px solid rgba(238,243,241,.25);padding-bottom:2.6cqw}
+.book-n{color:#eef3f1;opacity:.7;letter-spacing:.06em;text-transform:none;font-weight:600}
+.book-title h1{font-family:var(--f-display);font-size:14.5cqw;line-height:.92;letter-spacing:-.03em;color:#ffffff;margin:0;text-wrap:balance}
+.book-title p{margin-top:3.2cqw;font-size:4.1cqw;line-height:1.35;color:#cfe3de;max-width:30ch}
+.book-strip{margin-left:-10cqw;margin-right:-7cqw;border-block:3px solid #e8735f;height:42cqw;flex:none;overflow:hidden;background:#fbefe9}
+.book-strip figure.ctg{gap:0}
+.book-strip .ctg-scroll{overflow:hidden;border:none;border-radius:0}
+.book-strip .ctg-scroll svg{width:100%;height:auto;margin-top:-14cqw}
+.book-strip figcaption,.book-strip .ctg-hint{display:none}
+.book-tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:1.6cqw}
+.book-tags li{font-size:2.9cqw;font-weight:700;border:1px solid rgba(238,243,241,.4);border-radius:999px;padding:.6cqw 2.4cqw;color:#eef3f1}
+.book-foot{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:4cqw}
+.book-qr{flex:none;width:27cqw;background:#fff;padding:1.4cqw;border-radius:1.2cqw;line-height:0}
+.book-qr svg{width:100%;height:auto;display:block}
+.book-author{min-width:0;display:flex;flex-direction:column;gap:.3cqw;font-size:3.3cqw;line-height:1.3;color:#cfe3de}
+.book-author b{font-family:var(--f-display);font-size:7cqw;color:#ffffff;line-height:1.1;margin-bottom:.8cqw}
+.book-mail{font-family:var(--f-mono);font-size:2.9cqw;color:#9fd3c9;margin-top:1cqw;overflow-wrap:anywhere}
+.st-cover .book-wrap{margin-inline:0}
+@media print{
+  .st-cover{break-after:page;min-height:250mm;justify-content:center;align-items:center}
+  .st-cover .book-wrap{width:125mm;margin-inline:auto}
+  .book{aspect-ratio:auto;min-height:204mm;box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+footer.foot{max-width:1040px;margin:0 auto;padding-block:0 30px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));font-size:.82rem;color:var(--muted)}
+
+/* Version statique (sans JavaScript) et impression */
+.st{display:flex;flex-direction:column;gap:36px}
+.st-cover{display:flex;flex-direction:column;gap:18px;padding-block:20px 10px}
+.st-part{display:flex;flex-direction:column;gap:24px;border-top:3px solid var(--accent);padding-top:20px}
+.st-item{display:flex;flex-direction:column;gap:14px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.st-step{display:flex;flex-direction:column;gap:10px;padding-left:14px;border-left:2px solid var(--line)}
+.st-q{display:flex;flex-direction:column;gap:6px;padding-block:8px;border-bottom:1px solid var(--line)}
+.st ol,.st ul{margin:0;padding-left:1.4em}
+.st-toc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+details{background:var(--surface-2);border-radius:9px;padding:10px 14px}
+details summary{cursor:pointer;font-weight:700;color:var(--accent)}
+details[open] summary{margin-bottom:8px}
+details p+p{margin-top:6px}
+@media print{
+  .top,.tabs-bot,.st-howto,.st-toc{display:none!important}
+  body{font-size:11.5pt;background:#fff}
+  main{padding:0!important;max-width:none}
+  .ctg-scroll{overflow:visible}
+  .ctg-scroll svg{width:100%;height:auto}
+  .ctg-hint{display:none}
+  figure.ctg,.keybox,.st-q,details,.scene,.tbl-wrap,tr{break-inside:avoid}
+  .st-part{break-before:page}
+  h2,h3{break-after:avoid}
+  details{background:none;border:1px solid var(--line)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="#accueil" aria-label="RCF en pratique, accueil">
+    <svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><rect x="0.5" y="0.5" width="29" height="21" rx="5" fill="var(--accent-soft)" stroke="var(--accent)"/><path d="M3 12 H9 L11 6 L14 17 L17 9 L19 12 H27" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    RCF en pratique
+  </a>
+  <nav class="tabs-top" aria-label="Sections" id="navTop"></nav>
+</div></header>
+<main id="view" tabindex="-1"></main>
+<footer class="foot" id="foot">Outil pédagogique fondé sur le <i>Handbook of CTG Interpretation</i> (dir. E. Chandraharan, Cambridge University Press, 2017) et les recommandations FIGO 2015. Sources complémentaires : <i>Analyse pratique du RCF</i> (P. Berveiller, C. Garabedian, E. Maisonneuve, Elsevier Masson, 2020). Il ne remplace pas les protocoles de votre service ni le jugement clinique.<br>Auteur : Pr Mamour GUEYE, Université Cheikh Anta DIOP de Dakar.</footer>
+<nav class="tabs-bot" aria-label="Sections" id="navBot"></nav>
+<script>
+/* ===== Moteur : génération et dessin de tracés RCF simulés ===== */
+const HZ = 2; // échantillons par seconde
+function rng(seed){ let s = seed >>> 0; return function(){ s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function gauss(R){ return Math.sqrt(-2 * Math.log(R() + 1e-9)) * Math.cos(2 * Math.PI * R()); }
+function interp(v, m){ if (typeof v === 'number') return v; if (m <= v[0][0]) return v[0][1];
+  for (let i = 1; i < v.length; i++){ if (m <= v[i][0]){ const a = v[i-1], b = v[i]; return a[1] + (b[1] - a[1]) * (m - a[0]) / (b[0] - a[0]); } }
+  return v[v.length - 1][1]; }
+function bump(x){ return (x <= 0 || x >= 1) ? 0 : 0.5 - 0.5 * Math.cos(2 * Math.PI * x); }
+function asym(t, S, M, E){ if (t <= S || t >= E) return 0; if (t < M) return 0.5 - 0.5 * Math.cos(Math.PI * (t - S) / (M - S)); return 0.5 + 0.5 * Math.cos(Math.PI * (t - M) / (E - M)); }
+function plateau(t, S, A, B, E){ if (t <= S || t >= E) return 0; if (t < A) return 0.5 - 0.5 * Math.cos(Math.PI * (t - S) / (A - S)); if (t <= B) return 1; return 0.5 + 0.5 * Math.cos(Math.PI * (t - B) / (E - B)); }
+
+const traceCache = new Map();
+function makeTrace(s){
+  const key = JSON.stringify(s); if (traceCache.has(key)) return traceCache.get(key);
+  const R = rng(s.seed || 7), T = s.min * 60, N = T * HZ;
+  const fhr = new Float32Array(N), uc = new Float32Array(N);
+  // Contractions
+  const cts = [];
+  if (s.ct){ let t = (s.ct.start != null ? s.ct.start : 1) * 60; const stop = (s.ct.stop != null ? s.ct.stop : 1e9) * 60;
+    while (t < T + 60 && t < stop){ cts.push({ t, dur: s.ct.dur * (0.9 + 0.2 * R()), amp: s.ct.amp * (0.85 + 0.3 * R()) }); t += s.ct.every * (0.88 + 0.24 * R()); } }
+  // Décélérations liées aux contractions
+  const decs = [];
+  if (s.dec){ const D = s.dec;
+    for (const c of cts){ const r = R(); if (r > (D.p != null ? D.p : 1)) continue;
+      if (c.t < (D.from || 0) * 60 || c.t > (D.to != null ? D.to : 1e9) * 60) continue;
+      const d = D.d * (0.85 + 0.3 * R()), h = c.dur / 2;
+      if (D.k === 'early') decs.push({ kind:'a', S:c.t - h + 3, M:c.t + 2, E:c.t + h, d });
+      else if (D.k === 'late') decs.push({ kind:'a', S:c.t - h + 0.45 * c.dur, M:c.t + 22, E:c.t + h + 28, d, vm:D.vm });
+      else if (D.k === 'var'){ const S0 = c.t - h + 6 + R() * 10; decs.push({ kind:'p', S:S0, A:S0 + 7 + R() * 4, B:S0 + 16 + R() * 10, E:S0 + 32 + R() * 10, d, sh:7 }); }
+      else if (D.k === 'atyp'){ const S0 = c.t - h + 8; decs.push({ kind:'p', S:S0, A:S0 + 14, B:S0 + 45 + R() * 10, E:S0 + 90 + R() * 15, d, vm:0.35, ov:D.ov ? 14 : 0 }); }
+      else if (D.k === 'sub'){ const S0 = c.t - h + 4; decs.push({ kind:'p', S:S0, A:S0 + 18, B:S0 + 68, E:S0 + 98, d, vm:0.6 }); }
+    } }
+  for (const p of (s.pro || [])){ const S0 = p.t * 60, E0 = S0 + p.dur * 60; decs.push({ kind:'p', S:S0, A:S0 + 35, B:Math.max(S0 + 40, E0 - (p.rec || 60)), E:E0, d:p.depth, vm:p.vm != null ? p.vm : 0.5 }); }
+  // Accélérations
+  const accs = [];
+  if (s.acc && s.acc.n){ const a = s.acc, f = (a.from || 0) * 60, to = (a.to != null ? a.to : s.min) * 60;
+    for (let i = 0; i < a.n; i++){ const t0 = f + (to - f) * (i + 0.2 + 0.6 * R()) / a.n; accs.push({ t:t0, a:(a.a || 20) * (0.85 + 0.3 * R()), d:22 + R() * 18 }); } }
+  if (s.mhr){ for (const c of cts) accs.push({ t:c.t - c.dur * 0.35, a:24 + R() * 10, d:c.dur * 0.7 }); }
+  // Bruit (variabilité)
+  let a = 0, b = 0; const phi = 0.9, k = Math.sqrt(1 - phi * phi), phi2 = 0.55, k2 = Math.sqrt(1 - phi2 * phi2);
+  let u = 0;
+  for (let i = 0; i < N; i++){
+    const t = i / HZ, m = t / 60;
+    a = phi * a + k * gauss(R); b = phi2 * b + k2 * gauss(R); u = 0.8 * u + 0.6 * gauss(R);
+    const base = interp(s.base, m);
+    let val;
+    if (s.sin){ val = base + (s.sin.amp / 2) * Math.sin(2 * Math.PI * t / s.sin.per) + 0.5 * b; }
+    else {
+      const bw = interp(s.v, m);
+      let dec = 0, vm = 1;
+      for (const d of decs){
+        const f = d.kind === 'a' ? asym(t, d.S, d.M, d.E) : plateau(t, d.S, d.A, d.B, d.E);
+        if (f > 0){ dec += d.d * f; if (d.vm != null) vm = Math.min(vm, 1 - (1 - d.vm) * f); }
+        if (d.sh) dec -= d.sh * (bump((t - (d.S - 13)) / 14) + bump((t - d.E + 1) / 14));
+        if (d.ov) dec -= d.ov * bump((t - d.E + 4) / 45);
+      }
+      let acc = 0; for (const x of accs) acc += x.a * bump((t - x.t) / x.d);
+      val = base - dec + acc + vm * (bw / 4) * (0.85 * a + 0.35 * b);
+    }
+    fhr[i] = val;
+    // Activité utérine
+    let tone = interp(s.tone || 12, m);
+    let c = 0; for (const x of cts){ const h = x.dur / 2; c += x.amp * bump((t - (x.t - h)) / x.dur); }
+    uc[i] = Math.min(100, Math.max(0, tone + c + 0.8 * u));
+  }
+  for (const g of (s.gaps || [])){ for (let i = Math.floor(g[0] * 60 * HZ); i < Math.min(N, g[1] * 60 * HZ); i++) fhr[i] = NaN; }
+  const out = { fhr, uc, cts, min:s.min };
+  traceCache.set(key, out); return out;
+}
+
+const PXM = 36; // pixels par minute (équivalent écran du papier à 1 cm/min)
+function renderCTG(spec, caption, opts){
+  opts = opts || {};
+  const tr = makeTrace(spec);
+  const L = 34, Rm = 12, top = 8, H1 = 240, gap = 16, H2 = 84, W = spec.min * PXM, tw = L + W + Rm, th = top + H1 + gap + H2 + 22;
+  const yF = v => top + H1 * (210 - v) / 160;
+  const yU = v => top + H1 + gap + H2 * (100 - v) / 100;
+  const x = t => L + t / 60 * PXM;
+  let g = '';
+  // bande 110-160
+  g += `<rect x="${L}" y="${yF(160)}" width="${W}" height="${yF(110) - yF(160)}" style="fill:var(--band)"/>`;
+  // quadrillage horizontal
+  for (let v = 50; v <= 210; v += 10){ const strong = (v - 60) % 30 === 0; g += `<line x1="${L}" x2="${L + W}" y1="${yF(v)}" y2="${yF(v)}" style="stroke:${strong ? 'var(--grid-strong)' : 'var(--grid)'}" stroke-width="${strong ? 1 : 0.6}"/>`; }
+  for (let v = 0; v <= 100; v += 20){ g += `<line x1="${L}" x2="${L + W}" y1="${yU(v)}" y2="${yU(v)}" style="stroke:${v % 50 === 0 ? 'var(--grid-strong)' : 'var(--grid)'}" stroke-width="${v % 50 === 0 ? 1 : 0.6}"/>`; }
+  // quadrillage vertical : fin toutes les 30 s, fort chaque minute
+  for (let s = 0; s <= spec.min * 60; s += 30){ const strong = s % 60 === 0; const xx = x(s);
+    g += `<line x1="${xx}" x2="${xx}" y1="${top}" y2="${top + H1}" style="stroke:${strong ? 'var(--grid-strong)' : 'var(--grid)'}" stroke-width="${strong ? 0.9 : 0.5}"/>`;
+    g += `<line x1="${xx}" x2="${xx}" y1="${top + H1 + gap}" y2="${top + H1 + gap + H2}" style="stroke:${strong ? 'var(--grid-strong)' : 'var(--grid)'}" stroke-width="${strong ? 0.9 : 0.5}"/>`; }
+  // étiquettes
+  for (let v = 60; v <= 210; v += 30) g += `<text x="${L - 5}" y="${yF(v) + 3.5}" text-anchor="end" font-size="10" class="lm">${v}</text>`;
+  g += `<text x="${L - 5}" y="${yU(100) + 8}" text-anchor="end" font-size="9" class="lm">100</text><text x="${L - 5}" y="${yU(0)}" text-anchor="end" font-size="9" class="lm">0</text>`;
+  g += `<text x="${L + 4}" y="${top + H1 + gap + 11}" font-size="9.5" class="lb">TOCO</text>`;
+  g += `<text x="${L + 4}" y="${top + 12}" font-size="9.5" class="lb">RCF (bpm)</text>`;
+  for (let m = 0; m <= spec.min; m += (spec.min > 30 ? 10 : 5)) g += `<text x="${x(m * 60)}" y="${th - 6}" text-anchor="${m === 0 ? 'start' : 'middle'}" font-size="10" class="lm">${m} min</text>`;
+  // tracé RCF
+  let d = '', pen = false;
+  const STP = (typeof window !== 'undefined' && window.CTG_STEP) || 1;
+  for (let i = 0; i < tr.fhr.length; i += STP){ const v = tr.fhr[i]; if (isNaN(v)){ pen = false; continue; } const yy = yF(Math.max(50, Math.min(210, v))).toFixed(1), xx = x(i / HZ).toFixed(1); d += (pen ? 'L' : 'M') + xx + ' ' + yy; pen = true; }
+  g += `<path d="${d}" fill="none" style="stroke:var(--trace)" stroke-width="1.15" stroke-linejoin="round"/>`;
+  let du = ''; for (let i = 0; i < tr.uc.length; i += 2 * STP) du += (i ? 'L' : 'M') + x(i / HZ).toFixed(1) + ' ' + yU(tr.uc[i]).toFixed(1);
+  g += `<path d="${du}" fill="none" style="stroke:var(--toco)" stroke-width="1.1"/>`;
+  // annotations
+  for (const n of (spec.notes || [])){ const xx = x(n.t * 60), yy = yF(n.y || 200);
+    g += `<line x1="${xx}" x2="${xx}" y1="${yy + 4}" y2="${yF(n.y2 || (n.y ? n.y - 22 : 175))}" style="stroke:var(--note)" stroke-width="1.2" stroke-dasharray="3 2"/>`;
+    g += `<text x="${xx + (n.left ? -4 : 4)}" y="${yy}" text-anchor="${n.left ? 'end' : 'start'}" font-size="11" font-weight="700" class="ln">${n.txt}</text>`; }
+  const svg = `<svg width="${tw}" height="${th}" viewBox="0 0 ${tw} ${th}" role="img" aria-label="${(caption || 'Tracé RCF simulé').replace(/"/g, '&quot;')}">${g}</svg>`;
+  return `<figure class="ctg"><div class="ctg-scroll">${svg}</div>${caption ? `<figcaption>${caption}</figcaption>` : ''}${W > 560 ? '<span class="ctg-hint">Faites glisser le tracé horizontalement pour le voir en entier. Papier simulé à 1 cm/min.</span>' : ''}</figure>`;
+}
+
+/* Petit partogramme d'auscultation intermittente */
+function renderIA(points, caption){
+  const L = 34, W = Math.max(300, points.length * 46), H = 170, top = 10, tw = L + W + 14, th = top + H + 28;
+  const y = v => top + H * (180 - v) / 90;
+  const xs = i => L + 22 + i * ((W - 40) / Math.max(1, points.length - 1));
+  let g = `<rect x="${L}" y="${y(160)}" width="${W}" height="${y(110) - y(160)}" style="fill:var(--band)"/>`;
+  for (let v = 90; v <= 180; v += 10) g += `<line x1="${L}" x2="${L + W}" y1="${y(v)}" y2="${y(v)}" style="stroke:${v % 30 === 0 ? 'var(--grid-strong)' : 'var(--grid)'}" stroke-width="${v % 30 === 0 ? 1 : .6}"/>` + (v % 30 === 0 ? `<text x="${L - 5}" y="${y(v) + 3.5}" text-anchor="end" font-size="10" class="lm">${v}</text>` : '');
+  let d = '';
+  points.forEach((p, i) => { d += (i ? 'L' : 'M') + xs(i) + ' ' + y(p.v); });
+  g += `<path d="${d}" fill="none" style="stroke:var(--trace)" stroke-width="1.4"/>`;
+  points.forEach((p, i) => { g += `<circle cx="${xs(i)}" cy="${y(p.v)}" r="4" style="fill:${p.d ? 'var(--note)' : 'var(--trace)'}"/>`;
+    g += `<text x="${xs(i)}" y="${th - 8}" text-anchor="middle" font-size="10" class="lm">${p.h}</text>`;
+    g += `<text x="${xs(i)}" y="${y(p.v) - 9}" text-anchor="middle" font-size="10" class="li">${p.v}${p.d ? ' D' : ''}</text>`; });
+  const svg = `<svg width="${tw}" height="${th}" viewBox="0 0 ${tw} ${th}" role="img" aria-label="Relevé d'auscultation intermittente">${g}</svg>`;
+  return `<figure class="ctg"><div class="ctg-scroll">${svg}</div>${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
+}
+
+/* Stockage local (progression de l'étudiant sur cet appareil) */
+const STORE_KEY = 'rcf-pratique-v1';
+function loadStore(){ try { const v = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); if (v && typeof v === 'object') return Object.assign({ lessons:{}, traces:{}, cases:{}, quiz:{ best:0, runs:0 } }, v); } catch (e) {} return { lessons:{}, traces:{}, cases:{}, quiz:{ best:0, runs:0 } }; }
+let STORE = loadStore();
+function saveStore(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(STORE)); } catch (e) {} }
+function shuffle(arr, R){ R = R || Math.random; const a = arr.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c])); }
+/* ===== Tracés types (simulés, à visée pédagogique) ===== */
+const P = {
+  normal:   { min:20, seed:11, base:140, v:13, acc:{ n:5, a:22 }, ct:{ every:200, dur:60, amp:45 } },
+  normalN:  { min:20, seed:11, base:140, v:13, acc:{ n:5, a:22 }, ct:{ every:200, dur:60, amp:45 }, notes:[{ t:1.2, y:203, txt:'Ligne de base ≈ 140' }, { t:9.5, y:203, txt:'Accélérations' }] },
+  tachy:    { min:20, seed:5, base:172, v:11, acc:{ n:1, a:16 }, ct:{ every:210, dur:60, amp:45 } },
+  brady:    { min:20, seed:8, base:104, v:11, acc:{ n:3, a:18 }, ct:{ every:220, dur:60, amp:45 } },
+  early:    { min:20, seed:4, base:135, v:10, ct:{ every:150, dur:72, amp:62 }, dec:{ k:'early', d:22 } },
+  vari:     { min:20, seed:21, base:140, v:12, acc:{ n:1, a:18, to:3 }, ct:{ every:165, dur:62, amp:58 }, dec:{ k:'var', d:42 } },
+  variN:    { min:20, seed:21, base:140, v:12, acc:{ n:1, a:18, to:3 }, ct:{ every:165, dur:62, amp:58 }, dec:{ k:'var', d:42 }, notes:[{ t:4.1, y:203, txt:'Épaulements, chute rapide, retour rapide' }] },
+  atyp:     { min:20, seed:23, base:146, v:[[0,11],[20,7]], ct:{ every:150, dur:72, amp:62 }, dec:{ k:'atyp', d:72, ov:true } },
+  atypN:    { min:20, seed:23, base:146, v:[[0,11],[20,7]], ct:{ every:150, dur:72, amp:62 }, dec:{ k:'atyp', d:72, ov:true }, notes:[{ t:3.4, y:203, txt:'> 60 s, > 60 bpm, overshoot' }] },
+  late:     { min:20, seed:31, base:152, v:3.6, ct:{ every:180, dur:66, amp:55 }, dec:{ k:'late', d:24 } },
+  lateN:    { min:20, seed:31, base:152, v:3.6, ct:{ every:180, dur:66, amp:55 }, dec:{ k:'late', d:24 }, notes:[{ t:4.6, y:203, txt:'Nadir après le pic de la contraction' }] },
+  prolonged:{ min:20, seed:41, base:140, v:12, acc:{ n:2, a:18, to:9 }, ct:{ every:185, dur:60, amp:50 }, pro:[{ t:11, dur:6, depth:62, vm:0.55, rec:70 }] },
+  prolongedOK:{ min:20, seed:43, base:138, v:12, acc:{ n:2, a:18, to:9 }, ct:{ every:190, dur:60, amp:50 }, pro:[{ t:9.5, dur:3.8, depth:38, vm:0.9, rec:60 }] },
+  sub:      { min:20, seed:51, base:150, v:10, ct:{ every:122, dur:82, amp:75, start:0.6 }, dec:{ k:'sub', d:58 } },
+  gradual:  { min:40, seed:61, base:[[0,132],[12,134],[28,158],[40,166]], v:[[0,13],[27,11],[34,3],[40,2.5]], acc:{ n:3, a:20, to:9 }, ct:{ every:175, dur:66, amp:56 }, dec:{ k:'late', d:24, from:8 } },
+  gradualN: { min:40, seed:61, base:[[0,132],[12,134],[28,158],[40,166]], v:[[0,13],[27,11],[34,3],[40,2.5]], acc:{ n:3, a:20, to:9 }, ct:{ every:175, dur:66, amp:56 }, dec:{ k:'late', d:24, from:8 }, notes:[{ t:2, y:203, txt:'1. Accélérations' }, { t:10, y:203, txt:'2. Décélérations' }, { t:20, y:203, txt:'3. Ligne de base qui monte' }, { t:33, y:203, txt:'4. Perte de variabilité', left:true }] },
+  abcdeN:   { min:40, seed:61, base:[[0,132],[12,134],[28,158],[40,166]], v:[[0,13],[27,11],[34,3],[40,2.5]], acc:{ n:3, a:20, to:9 }, ct:{ every:175, dur:66, amp:56 }, dec:{ k:'late', d:24, from:8 }, notes:[{ t:8.6, y:203, txt:'Décélérations' }, { t:13, y:190, txt:'A : plus d\'accélérations', y2:170 }, { t:20, y:203, txt:'B : la base monte' }, { t:26, y:190, txt:'C : compensé', y2:175 }, { t:33, y:203, txt:'D : variabilité perdue', left:true }] },
+  cover:    { min:9, seed:12, base:138, v:13, acc:{ n:3, a:24 }, ct:{ every:170, dur:60, amp:50, start:0.8 } },
+  chronic:  { min:30, seed:71, base:158, v:2.2, ct:{ every:290, dur:56, amp:34 }, dec:{ k:'late', d:11 } },
+  preterm:  { min:30, seed:81, base:[[0,122],[30,96]], v:1.6, ct:{ every:210, dur:60, amp:45 }, dec:{ k:'late', d:12 } },
+  sinus:    { min:20, seed:91, base:145, sin:{ amp:13, per:21 }, ct:{ every:300, dur:50, amp:25 } },
+  salt:     { min:20, seed:93, base:140, v:[[0,12],[6,36],[20,36]], ct:{ every:120, dur:72, amp:72 }, dec:{ k:'var', d:34 } },
+  hyper:    { min:20, seed:97, base:[[0,141],[20,153]], v:8, ct:{ every:92, dur:58, amp:55 }, dec:{ k:'late', d:22, p:0.8 } },
+  hyperFixed:{ min:20, seed:98, base:144, v:12, acc:{ n:2, a:18, from:8 }, ct:{ every:200, dur:60, amp:48 } },
+  mhr:      { min:20, seed:99, base:94, v:15, mhr:true, ct:{ every:140, dur:70, amp:72 } },
+  sleep:    { min:40, seed:101, base:136, v:[[0,3],[21,3],[24,13],[40,13]], acc:{ n:4, a:21, from:25 }, ct:{ every:300, dur:50, amp:30 } },
+  sleepN:   { min:40, seed:101, base:136, v:[[0,3],[21,3],[24,13],[40,13]], acc:{ n:4, a:21, from:25 }, ct:{ every:300, dur:50, amp:30 }, notes:[{ t:2, y:203, txt:'Sommeil calme : variabilité < 5' }, { t:26, y:203, txt:'Réveil : variabilité et accélérations' }] },
+  rupture:  { min:20, seed:105, base:140, v:11, ct:{ every:150, dur:66, amp:62, stop:12 }, dec:{ k:'var', d:30, to:11.5 }, pro:[{ t:12.3, dur:7.7, depth:72, vm:0.12, rec:5 }] },
+  prolapse: { min:20, seed:107, base:138, v:12, acc:{ n:2, a:18, to:8 }, ct:{ every:170, dur:60, amp:52 }, pro:[{ t:10, dur:10, depth:62, vm:0.45, rec:5 }] },
+  infect2:  { min:20, seed:109, base:[[0,170],[20,176]], v:[[0,9],[20,4]], ct:{ every:170, dur:64, amp:55 }, dec:{ k:'late', d:20, p:0.85 } },
+  push:     { min:20, seed:111, base:[[0,148],[20,158]], v:9, ct:{ every:118, dur:82, amp:80, start:0.5 }, dec:{ k:'sub', d:62 } },
+  scarEarly:{ min:20, seed:113, base:142, v:10, ct:{ every:165, dur:64, amp:56 }, dec:{ k:'var', d:35, from:6 } }
+};
+const T = (k, cap) => renderCTG(P[k], cap);
+
+/* ===== Leçons ===== */
+const LESSONS = [
+{ id:'physio', title:'Pourquoi le RCF change : la physiologie', dur:'10 min',
+  sum:'Comment le fœtus reçoit son oxygène, et quels systèmes commandent son cœur.',
+  html:() => `
+<p>Le fœtus dépend entièrement du placenta pour recevoir l'oxygène et éliminer le CO₂. Le sang maternel arrive dans la chambre intervilleuse par les artères spiralées. <strong>Chaque contraction comprime ces artères</strong> et interrompt brièvement les échanges. Un fœtus en bonne santé tolère très bien ces pauses, à condition d'avoir assez de temps entre deux contractions pour se réoxygéner.</p>
+<p>Le RCF est donc le reflet de la façon dont le fœtus <strong>réagit</strong> au stress du travail. La bonne question n'est pas « le tracé est-il joli ? » mais « le fœtus est-il en train de compenser, ou commence-t-il à décompenser ? ».</p>
+<h3>Les commandes du cœur fœtal</h3>
+<ul>
+<li><strong>Système parasympathique (nerf vague)</strong> : il freine le cœur. Il mûrit avec le terme, ce qui explique une ligne de base plus basse après 40 SA et plus haute chez le prématuré.</li>
+<li><strong>Système sympathique et surrénales</strong> : les catécholamines accélèrent le cœur et redistribuent le sang vers le cerveau, le cœur et les surrénales. Une <strong>ligne de base qui monte</strong> peut traduire cette réponse au stress.</li>
+<li><strong>Barorécepteurs</strong> : quand le cordon est comprimé, la tension artérielle fœtale monte brutalement, et le cœur ralentit aussitôt. C'est le mécanisme des <strong>décélérations variables</strong> : chute et retour rapides.</li>
+<li><strong>Chimiorécepteurs</strong> : ils détectent la baisse d'O₂ et la hausse de CO₂ et d'acidité. La réponse est plus lente : ce sont les <strong>décélérations tardives</strong>.</li>
+<li><strong>Système nerveux somatique</strong> : les mouvements fœtaux s'accompagnent d'<strong>accélérations</strong>. Leur présence signe un fœtus non hypoxique.</li>
+</ul>
+<p>L'interaction permanente du sympathique et du parasympathique donne la <strong>variabilité</strong>. Une variabilité normale signifie que le système nerveux central est bien oxygéné.</p>
+${T('normalN', 'Tracé normal : ligne de base stable, variabilité normale, accélérations, pas de décélérations.')}
+<h3>Ce que fait un fœtus face à l'hypoxie</h3>
+<p>Comme un adulte qui court, il se défend : il ralentit d'abord son cœur pour économiser l'énergie du myocarde (décélérations), il cesse les activités non essentielles (disparition des accélérations), puis il libère des catécholamines (la ligne de base monte). Quand ces défenses s'épuisent, le cerveau est moins perfusé (perte de variabilité), puis le myocarde lui-même s'épuise (ligne de base instable, puis bradycardie terminale).</p>
+`, keys:['Les contractions interrompent les échanges placentaires ; le temps de récupération entre elles compte.','Variables = baroréflexe (cordon), tardives = chimioréflexe (placenta).','Accélérations et variabilité normale = fœtus bien oxygéné.','Interprétez toujours en terme de compensation ou de décompensation.'] },
+
+{ id:'methode', title:'Lire un tracé : la méthode CONTE de BAVaRDS', dur:'12 min',
+  sum:'Le moyen mnémotechnique du livre « Analyse pratique du RCF » : contexte, tracé, dynamique utérine, synthèse.',
+  html:() => `
+<p>La plupart des erreurs graves ne viennent pas d'un manque de connaissances mais d'une lecture partielle : on regarde les dix dernières minutes, on oublie le contexte, ou on ne remarque pas une tendance lente. Les classifications (FIGO, CNGOF) décrivent le tracé mais <strong>ne tiennent pas compte du contexte obstétrical ni des contractions</strong>. Or le risque d'acidose dépend aussi de la mère et du déroulement du travail.</p>
+<p>Pour corriger cela, P. Berveiller, C. Garabedian et E. Maisonneuve proposent un moyen mnémotechnique : <strong>« CONTE de BAVaRDS »</strong>. On l'applique à chaque tracé, dans cet ordre.</p>
+<div class="tbl-wrap"><table class="mnemo"><tbody>
+<tr><th>CONTE</th><td><strong>CONTExte</strong> : terme, antécédents (césarienne, décès néonatal), pathologie maternelle ou fœtale (prééclampsie, diabète, RCIU), signes fonctionnels (saignement, fièvre), type d'analgésie, aspect du liquide et son évolution, avancement du travail, ocytocine ou non.</td></tr>
+<tr><th>B</th><td><strong>Base</strong> : rythme de base, et sa variation depuis l'entrée en salle de naissance.</td></tr>
+<tr><th>A</th><td><strong>Accélérations</strong> : présentes ou absentes.</td></tr>
+<tr><th>Va</th><td><strong>Variabilité</strong>.</td></tr>
+<tr><th>R</th><td><strong>Ralentissements</strong> (décélérations) : moment par rapport à la contraction, aspect, durée, fréquence, et surtout <strong>mécanisme</strong> : baroréflexe (cordon : chute et retour rapides) ou chémoréflexe (hypoxie : retour lent).</td></tr>
+<tr><th>D</th><td><strong>Dynamique utérine</strong> : nombre de contractions par 10 minutes, durée, tonus, temps de repos entre deux contractions.</td></tr>
+<tr><th>S</th><td><strong>Synthèse</strong> : conclusion sur le risque d'acidose, avec la classification utilisée dans le service (FIGO ou CNGOF), et décision.</td></tr>
+</tbody></table></div>
+<p>Cette grille a trois avantages : elle oblige à décrire l'environnement du fœtus, elle reprend tous les éléments des classifications, et elle intègre les contractions, essentielles pour l'oxygénation fœtale. La synthèse finale permet une transmission claire au sein de l'équipe.</p>
+<h3>Exemple commenté</h3>
+${T('hyper', 'Tracé de 20 minutes à lire avec la grille.')}
+<ul>
+<li><strong>CONTExte</strong> : primipare, 40 SA, liquide clair, ocytocine augmentée il y a 1 heure.</li>
+<li><strong>B</strong> : 140 bpm au début, 153 bpm à la fin : la base monte.</li>
+<li><strong>A</strong> : absentes.</li>
+<li><strong>Va</strong> : normale, autour de 8 bpm.</li>
+<li><strong>R</strong> : ralentissements tardifs sur la plupart des contractions, retour lent : chémoréflexe.</li>
+<li><strong>D</strong> : 6 à 7 contractions en 10 minutes : tachysystolie, temps de repos trop court.</li>
+<li><strong>S</strong> : tracé à risque d'acidose (pathologique si cela dure plus de 30 minutes) par hyperstimulation. Hypoxie en cours de compensation (stade B de l'approche ABCDE). Arrêter l'ocytocine, décubitus latéral, remplissage, réévaluer.</li>
+</ul>
+<h3>Check-list à l'arrivée en salle de naissance</h3>
+<p>Le livre propose de remplir une vignette à l'arrivée de chaque patiente. <strong>Une seule case cochée dans le contexte, ou un seul « non » pour le RCF, classe la situation « à risque d'acidose »</strong> et impose une surveillance rapprochée.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Contexte initial (cocher si présent)</th><th>RCF d'admission (oui ou non)</th></tr></thead><tbody><tr><td>Âge maternel de plus de 35 ans<br>Nulliparité<br>Utérus cicatriciel<br>Antécédent de décès néonatal<br>Diabète antérieur à la grossesse<br>Prééclampsie<br>Petit poids ou RCIU<br>Prématurité<br>Grossesse prolongée<br>Infection intra-utérine<br>Siège</td><td>Rythme de base adapté au terme<br>Variabilité normale<br>Accélérations présentes (elles peuvent manquer en travail ou en phase de latence)<br>Absence de décélérations de type chémoréflexe<br><br><em>La conclusion doit évaluer le risque d'acidose pendant le travail et éliminer une hypoxie chronique.</em></td></tr></tbody></table></div>
+<p>Pendant le travail, on ajoute les éléments qui apparaissent : analgésie, saignement, stagnation de la dilatation, ocytocine, fièvre (38,5 °C ou plus), liquide devenu méconial. Puis on relit le tracé avec CONTE de BAVaRDS.</p>
+<div class="terrain"><h3>Sur le terrain</h3><p>Écrivez la synthèse CONTE de BAVaRDS sur le tracé ou dans le dossier, avec l'heure et votre nom. Lors d'un transfert, elle accompagne la patiente avec le tracé et le partogramme : l'équipe qui la reçoit voit la tendance depuis le début. Dans un poste de santé sans CTG, la même logique s'applique à l'auscultation : contexte, base et sa tendance, accélérations, décélérations entendues, contractions, synthèse.</p></div>
+<p class="small muted">Une grille proche existe en anglais : « MOTHERS » (Pinas et Chandraharan) : liquide Méconial, Oxytocine, Température, Hyperstimulation ou hémorragie, pEridurale, Rythme de progression du travail, utérus cicatriciel (Scar).</p>
+`, keys:['CONTE de BAVaRDS : CONTExte, Base, Accélérations, Variabilité, Ralentissements, Dynamique utérine, Synthèse.','Le contexte et les contractions ne figurent dans aucune classification : il faut les ajouter.','Pour chaque ralentissement, dire s\'il est baroréflexe ou chémoréflexe.','À l\'admission : une case de contexte cochée ou un « non » au RCF = situation à risque d\'acidose.'] },
+
+{ id:'base', title:'La ligne de base', dur:'7 min',
+  sum:'Valeurs normales, tachycardie, bradycardie, et l\'importance de la tendance.',
+  html:() => `
+<p>La ligne de base est la fréquence moyenne au repos, en dehors des accélérations et des décélérations, estimée sur une période de 5 à 10 minutes. Elle s'exprime en battements par minute (bpm) par un seul chiffre, arrondi à 5 bpm.</p>
+<ul>
+<li><strong>Normale à terme : 110 à 160 bpm.</strong></li>
+<li><strong>Tachycardie</strong> : plus de 160 bpm pendant plus de 10 minutes. Causes : fièvre maternelle, infection (chorioamniotite), déshydratation, bêtamimétiques, prématurité, ou réponse aux catécholamines au cours d'une hypoxie.</li>
+<li><strong>Bradycardie</strong> : moins de 110 bpm pendant plus de 10 minutes. Un fœtus post-terme peut avoir une base autour de 110 avec une variabilité normale : c'est physiologique. Un bloc cardiaque congénital donne une bradycardie stable. Une chute brutale signe un accident aigu.</li>
+</ul>
+${T('tachy', 'Tachycardie à environ 170 bpm, variabilité conservée, pas de décélérations préalables : pensez d\'abord à une infection ou à une fièvre.')}
+<h3>La tendance compte plus que le chiffre</h3>
+<p>Une base à 150 bpm est « normale » selon les seuils, mais si le tracé a commencé à 115 bpm, la hausse est réelle. Deux scénarios à distinguer :</p>
+<ul>
+<li>Hausse <strong>précédée de décélérations</strong> : réponse catécholaminergique à une hypoxie qui s'installe progressivement.</li>
+<li>Hausse <strong>sans décélérations préalables</strong> : penser à une infection ou une inflammation, prendre la température et chercher une chorioamniotite.</li>
+</ul>
+<p>Après 40 SA, une base au-dessus de 150 bpm doit faire rechercher des signes d'hypoxie chronique.</p>
+`, keys:['Normale 110 à 160 bpm, un seul chiffre.','Tachycardie ou bradycardie : plus de 10 minutes.','Une ligne de base qui monte au cours du travail est un signal d\'alarme, même sous 160.','Post-terme : base plus basse ; prématuré : base plus haute.'] },
+
+{ id:'variab', title:'Variabilité, accélérations et cycles', dur:'9 min',
+  sum:'Ce que la variabilité dit du cerveau fœtal, et comment reconnaître le sommeil.',
+  html:() => `
+<p>La variabilité est l'amplitude des oscillations autour de la ligne de base (la « bande »), mesurée du point le plus haut au plus bas sur une minute.</p>
+<ul>
+<li><strong>Normale : 5 à 25 bpm.</strong> Le système nerveux autonome fonctionne : une hypoxie centrale est peu probable.</li>
+<li><strong>Réduite : moins de 5 bpm.</strong> Causes : sommeil calme (en général moins de 50 minutes), médicaments dépresseurs (péthidine, morphiniques, sulfate de magnésium), infection, prématurité, ou hypoxie du système nerveux central. Une variabilité réduite <strong>après</strong> des décélérations et une hausse de la base signe une décompensation.</li>
+<li><strong>Augmentée (saltatoire) : plus de 25 bpm.</strong> Elle peut accompagner une hypoxie qui évolue vite, surtout en deuxième phase avec poussées. Associée à des décélérations, elle impose d'agir : arrêter l'ocytocine, suspendre les poussées.</li>
+<li><strong>Sinusoïdale</strong> : ondulation régulière et lisse, 2 à 5 cycles par minute, sans variabilité vraie ni accélérations. Penser à une anémie fœtale (voir la leçon « Situations particulières »).</li>
+</ul>
+<h3>Accélérations</h3>
+<p>Une accélération est une hausse d'au moins 15 bpm durant au moins 15 secondes. Elle accompagne en général les mouvements et témoigne d'un fœtus non hypoxique. Leur absence pendant le travail, si le reste est normal, a une signification incertaine. Mais leur disparition après l'apparition de décélérations fait partie de la séquence de l'hypoxie progressive.</p>
+<h3>Cycles veille-sommeil</h3>
+<p>Un fœtus sain alterne des périodes actives (variabilité normale, accélérations) et des périodes calmes (variabilité réduite). Ces cycles prouvent l'intégrité du système nerveux central. Une variabilité réduite isolée, sans décélérations, chez un fœtus qui avait des accélérations, évoque d'abord le sommeil : poursuivez l'enregistrement, et pensez à la stimulation.</p>
+${T('sleepN', 'Cycle sur 40 minutes : période calme d\'environ 22 minutes, puis réveil avec variabilité et accélérations.')}
+<p class="small muted">Selon la FIGO, une variabilité réduite pendant plus de 50 minutes, ou augmentée pendant plus de 30 minutes, classe le tracé comme pathologique.</p>
+`, keys:['Variabilité normale 5 à 25 bpm : cerveau bien oxygéné.','Réduite isolée : pensez sommeil, médicaments ; réduite après décélérations : décompensation.','Accélération : au moins 15 bpm pendant au moins 15 s.','Les cycles calmes/actifs sont un signe de bonne santé.'] },
+
+{ id:'decel', title:'Les décélérations', dur:'12 min',
+  sum:'Précoces, variables typiques et atypiques, tardives, prolongées : mécanismes et gravité.',
+  html:() => `
+<p>Une décélération (on dit aussi <strong>ralentissement</strong>) est une baisse de plus de 15 bpm sous la ligne de base, durant plus de 15 secondes. Elles sont <strong>répétitives</strong> quand elles accompagnent plus de la moitié des contractions. Pendant le travail, plusieurs mécanismes coexistent souvent : ne cherchez pas à forcer une étiquette, cherchez le mécanisme et l'évolution.</p>
+<h3>Décélérations précoces</h3>
+<p>Image en miroir de la contraction : elles commencent avec elle, ont leur point le plus bas au pic, et finissent avec elle. Elles sont dues à la compression de la tête (réflexe vagal), en fin de première phase et en deuxième phase. Elles sont rares. Des décélérations « précoces » en début de travail, surtout avec une variabilité réduite, sont probablement des variables ou des tardives mal classées.</p>
+${T('early', 'Décélérations précoces : en miroir des contractions, peu profondes.')}
+<h3>Décélérations variables</h3>
+<p>Ce sont 80 à 90 % des décélérations. Dues à la compression du cordon (baroréflexe), elles chutent et remontent rapidement et varient de forme d'une contraction à l'autre.</p>
+<ul>
+<li><strong>Typiques</strong> : chute de moins de 60 bpm, durée de moins de 60 s, « épaulements » avant et après. Avec une base stable et une variabilité normale, le fœtus peut les tolérer longtemps.</li>
+<li><strong>Atypiques</strong> (au moins une de ces caractéristiques) : durée de plus de 60 s, chute de plus de 60 bpm, perte des épaulements, « overshoot » (hausse au-dessus de la base après la décélération), perte de variabilité dans la décélération, retour lent, aspect biphasique. Elles traduisent une compression plus prolongée ou une insuffisance placentaire associée.</li>
+</ul>
+${T('variN', 'Décélérations variables typiques.')}
+${T('atypN', 'Décélérations variables atypiques : profondes, longues, avec overshoot.')}
+<h3>Décélérations tardives</h3>
+<p>Elles commencent après le début de la contraction, ont leur nadir environ 20 secondes après son pic, et reviennent à la base après la fin de la contraction. Elles sont souvent peu profondes, et c'est ce qui les rend trompeuses. Elles traduisent une insuffisance utéro-placentaire avec stimulation des chimiorécepteurs. Elles demandent une action pour améliorer la perfusion placentaire : position, remplissage, arrêt de l'ocytocine, tocolyse en cas d'hyperstimulation.</p>
+${T('lateN', 'Décélérations tardives répétitives avec variabilité réduite : tracé pathologique.')}
+<h3>Décélération prolongée</h3>
+<p>Une décélération qui dure plus de 3 minutes. Elle signe une hypoxie aiguë possible et impose une évaluation immédiate (voir la leçon « Décélération prolongée et réanimation intra-utérine »). Selon la FIGO, une décélération prolongée de plus de 5 minutes classe le tracé comme pathologique.</p>
+`, keys:['Décélération : plus de 15 bpm, plus de 15 s ; répétitive si plus d\'une contraction sur deux.','Précoce = tête ; variable = cordon ; tardive = placenta.','Variable atypique : plus de 60 s, plus de 60 bpm, overshoot, perte des épaulements ou de la variabilité.','Une tardive peu profonde reste une tardive.'] },
+
+{ id:'hypoxie', title:'Les quatre types d\'hypoxie', dur:'12 min',
+  sum:'Aiguë, subaiguë, progressive, chronique : les reconnaître et le délai pour agir.',
+  html:() => `
+<p>Classer l'hypoxie selon sa vitesse d'installation permet de savoir <strong>combien de temps on a</strong> pour agir.</p>
+<h3>1. Hypoxie aiguë</h3>
+<p>Une décélération prolongée, brutale, sous 80 bpm, qui dure plus de 3 minutes. Le pH peut chuter d'environ 0,01 par minute. Éliminez d'abord les trois accidents : <strong>procidence du cordon, hématome rétroplacentaire, rupture utérine</strong>. Corrigez les causes iatrogènes : hyperstimulation sous ocytocine, hypotension après anesthésie.</p>
+${T('prolonged', 'Décélération prolongée sur un tracé auparavant normal.')}
+<h3>2. Hypoxie subaiguë</h3>
+<p>Le fœtus passe moins de 30 secondes à sa ligne de base et plus de 90 secondes en décélération. Il n'a plus le temps de se réoxygéner. Le pH chute d'environ 0,01 toutes les 2 à 3 minutes. Typique de la deuxième phase avec poussées ou de l'hyperstimulation : arrêter l'ocytocine, faire suspendre les poussées.</p>
+${T('sub', 'Hypoxie subaiguë : longues décélérations, presque plus de temps à la ligne de base.')}
+<h3>3. Hypoxie d'installation progressive</h3>
+<p>La plus fréquente en travail. Le fœtus a le temps de mobiliser ses défenses, dans un ordre prévisible : décélérations, puis disparition des accélérations, puis hausse de la ligne de base (catécholamines). La <strong>perte de variabilité</strong> marque le début de la décompensation. Sans action, la base devient instable (« en escalier ») jusqu'à la bradycardie terminale.</p>
+${T('gradualN', 'Hypoxie progressive sur 40 minutes : repérez la séquence.')}
+<h3>4. Hypoxie chronique (ancienne)</h3>
+<p>Elle commence avant le travail (insuffisance placentaire, RCIU, prééclampsie, dépassement de terme). Le tracé d'admission montre une base haute pour le terme, une variabilité réduite ou absente, des décélérations peu profondes et <strong>pas de cycles</strong>. Ces fœtus n'ont plus de réserve : ils décompensent vite dès que les contractions commencent. Il faut une naissance rapide, pas une épreuve de travail ni un déclenchement.</p>
+${T('chronic', 'Hypoxie chronique : base haute, variabilité quasi nulle, petites décélérations tardives, aucun cycle.')}
+<h3>Le tracé préterminal</h3>
+<p>Variabilité absente, décélérations peu profondes, et ligne de base qui <strong>descend</strong> progressivement car le myocarde s'épuise. Naissance immédiate.</p>
+${T('preterm', 'Tracé préterminal : variabilité absente et base qui s\'effondre.')}
+`, keys:['Aiguë : chute brutale sous 80 bpm plus de 3 min ; pensez procidence, HRP, rupture utérine.','Subaiguë : moins de 30 s à la base, plus de 90 s en décélération.','Progressive : décélérations, perte des accélérations, hausse de base, puis perte de variabilité.','Chronique : base haute, variabilité absente, pas de cycles dès l\'admission.'] },
+
+{ id:'abcde', title:'L\'approche ABCDE : prévoir le prochain changement', dur:'10 min',
+  sum:'Où en est le fœtus dans sa réponse à l\'hypoxie, et que va-t-on voir ensuite si rien n\'est fait ?',
+  html:() => `
+<p>Face à une hypoxie qui s'installe progressivement, le fœtus suit toujours la même séquence de défense. E. Chandraharan la résume par les lettres <strong>ABCDE</strong>. L'intérêt est double : savoir <strong>à quel stade</strong> se trouve le fœtus, et <strong>prévoir le prochain changement</strong> du tracé pour agir avant qu'il n'arrive.</p>
+<ol class="ladder">
+<li><b>→</b><span><strong>Point de départ.</strong> L'hypoxie commence par des <strong>décélérations</strong>. Le fœtus ralentit son cœur pour économiser l'énergie du myocarde. Elles deviennent plus larges et plus profondes si le stress augmente, plus étroites et moins profondes s'il diminue.</span></li>
+<li><b>A</b><span><strong>Accélérations : elles disparaissent.</strong> Le fœtus cesse les mouvements non essentiels pour économiser l'oxygène.</span></li>
+<li><b>B</b><span><strong>Base : elle monte.</strong> Les catécholamines accélèrent le cœur et redistribuent le sang vers le cerveau, le cœur et les surrénales. Cette hausse est lente, souvent sur plusieurs heures, et peut rester sous 160 bpm.</span></li>
+<li><b>C</b><span><strong>Compensation (stress compensé)</strong> : base stable, même plus haute, et <strong>variabilité normale</strong>. Le cerveau et le cœur restent bien oxygénés. Certains fœtus restent longtemps à ce stade si le stress n'augmente pas.</span></li>
+<li><b>D</b><span><strong>Décompensation</strong> : base instable et <strong>variabilité qui change</strong> (réduite, absente, ou au contraire saltatoire). Les centres du cerveau souffrent. Il faut agir immédiatement.</span></li>
+<li><b>E</b><span><strong>End stage (stade terminal)</strong> : le myocarde s'épuise. La base descend « en escalier » jusqu'à la bradycardie terminale.</span></li>
+</ol>
+${T('abcdeN', 'Hypoxie progressive sur 40 minutes, avec les stades de l\'approche ABCDE.')}
+${T('preterm', 'Stade E : variabilité absente et base qui descend.')}
+<h3>Comment s'en servir</h3>
+<ul>
+<li><strong>Jugez le fœtus entre les décélérations</strong> : une base stable et une variabilité normale signent un fœtus compensé (stade C), même si le tracé est classé « pathologique ».</li>
+<li><strong>Une hausse de base (stade B)</strong> est le moment idéal pour agir : arrêter ou réduire l'ocytocine, changer de position, remplir. Si les mesures marchent, la base redescend vers sa valeur de départ.</li>
+<li><strong>Au stade D</strong>, réanimation intra-utérine immédiate et naissance rapide si elle n'est pas possible ou inefficace.</li>
+<li><strong>Au stade E</strong>, naissance immédiate.</li>
+<li>Des <strong>décélérations profondes et brèves</strong> montrent des réflexes intacts. Des <strong>décélérations peu profondes avec perte de variabilité</strong> montrent des centres cérébraux déprimés : c'est plus grave.</li>
+</ul>
+<h3>ABCDE et CONTE de BAVaRDS</h3>
+<p>Les deux outils se complètent. CONTE de BAVaRDS sert à <strong>décrire</strong> le tracé sans rien oublier. ABCDE sert à <strong>interpréter</strong> : à quel stade est le fœtus, et que va-t-il se passer ensuite. Mettez le stade ABCDE dans la Synthèse (le « S »).</p>
+<div class="terrain"><h3>Sur le terrain</h3><p>Quand le bloc est loin, le stade B est souvent le dernier moment où un transfert peut arriver à temps. N'attendez pas le stade D pour appeler. À l'auscultation intermittente, A et B se voient aussi : plus d'accélérations lors des mouvements, et une base qui monte sur le partogramme.</p></div>
+`, keys:['Avant A : les décélérations.','A : les accélérations disparaissent. B : la base monte.','C : base stable et variabilité normale, le fœtus compense.','D : base instable, variabilité modifiée. E : base en escalier, bradycardie terminale.','Agir au stade B, ne pas attendre D.'] },
+
+{ id:'figo', title:'Classification FIGO 2015 et décision', dur:'8 min',
+  sum:'Normal, suspect, pathologique, et comment la physiologie aide à décider.',
+  html:() => `
+<p>La FIGO (Fédération internationale de gynécologie et d'obstétrique) a publié en 2015 une classification simple, en trois catégories.</p>
+${FIGO_TABLE}
+<p class="small muted">Répétitives = associées à plus de 50 % des contractions. La présence d'accélérations signe un fœtus sans hypoxie ; leur absence en travail a une signification incertaine.</p>
+<h3>Classer ne suffit pas</h3>
+<ul>
+<li>Un tracé « pathologique » ne veut pas dire « césarienne immédiate ». Souvent, une cause réversible est trouvée (hyperstimulation, hypotension, position) et le tracé redevient normal après correction.</li>
+<li>Tant que la <strong>ligne de base reste stable et la variabilité normale</strong>, le cerveau et le cœur du fœtus sont probablement bien oxygénés : on corrige la cause et on surveille de près.</li>
+<li>Une hausse de la base reste une alerte, même sous 160 bpm.</li>
+<li>Un tracé « normal » peut nécessiter une intervention : chorioamniotite avec stagnation du travail, méconium épais, saignement.</li>
+<li>En deuxième phase, l'hypoxie s'installe plus vite : agir plus tôt.</li>
+</ul>
+`, keys:['Normal : aucune action pour améliorer l\'oxygénation.','Suspect : corriger les causes, surveiller de près.','Pathologique : action immédiate, test complémentaire ou naissance rapide.','Combinez toujours la classification, le type d\'hypoxie et la clinique.'] },
+
+{ id:'ai', title:'Auscultation intermittente au Pinard ou au Doppler', dur:'10 min',
+  sum:'La méthode de référence chez les femmes à bas risque, et la seule possible dans beaucoup de postes de santé.',
+  html:() => `
+<p>Chez une femme à bas risque, l'auscultation intermittente est la méthode recommandée. Le CTG continu n'améliore pas le pronostic néonatal dans ce groupe, mais augmente les interventions. Le stéthoscope de Pinard ne demande ni électricité ni papier.</p>
+<h3>La méthode</h3>
+<ol>
+<li><strong>Vérifier le bas risque</strong> sur tout le dossier : grossesse et début du travail sans complication. Demander quand la mère a senti bouger le bébé pour la dernière fois et le noter.</li>
+<li><strong>Compter pendant 1 minute complète</strong> au Pinard ou au Doppler. Noter <strong>un seul chiffre</strong>, pas une fourchette.</li>
+<li><strong>Prendre le pouls maternel</strong> en même temps et le noter, pour prouver que les deux fréquences sont différentes.</li>
+<li><strong>Chercher une accélération</strong> : lors d'un mouvement fœtal, ou après palpation abdominale ou stimulation du scalp au toucher vaginal, on doit entendre une hausse d'au moins 15 bpm.</li>
+<li><strong>Écouter juste après une contraction</strong>, pendant 1 minute, pour dépister une décélération qui n'aurait pas encore récupéré.</li>
+<li><strong>Répéter</strong> : selon le manuel, toutes les 15 minutes en phase active et toutes les 5 minutes en deuxième phase. Suivez le rythme fixé par votre protocole national.</li>
+<li><strong>Reporter chaque valeur sur le partogramme</strong> pour voir la tendance.</li>
+</ol>
+${renderIA([{ h:'10h00', v:135 }, { h:'10h15', v:135 }, { h:'10h30', v:140 }, { h:'10h45', v:140 }, { h:'11h00', v:145 }, { h:'11h15', v:150, d:1 }, { h:'11h30', v:155, d:1 }], 'Relevé d\'auscultation : la base monte de 135 à 155 et des décélérations (D) sont entendues. Tous les chiffres sont « normaux », mais la tendance impose d\'agir.')}
+<h3>Ce que l'auscultation peut et ne peut pas dire</h3>
+<p>On peut évaluer la ligne de base, la présence d'accélérations et de décélérations. On ne peut pas évaluer la variabilité ni le type des décélérations : ce n'est pas le but. Le but est de repérer le fœtus qui a besoin d'une évaluation plus poussée.</p>
+<h3>Signaux d'alarme</h3>
+<ul>
+<li>Décélération entendue après une contraction.</li>
+<li>Ligne de base qui monte, même sous 160.</li>
+<li>Base hors de 110 à 160.</li>
+<li>« Accélérations » entendues systématiquement après chaque contraction : ce sont souvent des <strong>overshoots</strong> après des décélérations variables atypiques.</li>
+<li>Apparition d'un facteur de risque : fièvre, méconium, saignement, ocytocine.</li>
+</ul>
+<p>Devant un signal d'alarme : CTG si disponible, sinon auscultation renforcée, réanimation intra-utérine, et décision rapide de transfert.</p>
+<div class="terrain"><h3>Sur le terrain</h3><p>En deuxième phase, la descente de la tête rapproche la sonde des vaisseaux iliaques maternels et le pouls maternel s'accélère avec les efforts. Le risque de compter le cœur de la mère est maximal : palpez le pouls radial à chaque écoute.</p></div>
+`, keys:['Une minute complète, juste après la contraction.','Un seul chiffre, reporté sur le partogramme.','Toujours le pouls maternel en même temps.','Décélération ou base qui monte : évaluer, réanimer, décider du transfert.'] },
+];
+const FIGO_TABLE = `<div class="tbl-wrap"><table class="figo">
+<thead><tr><th></th><th class="c-ok">Normal</th><th class="c-warn">Suspect</th><th class="c-bad">Pathologique</th></tr></thead>
+<tbody>
+<tr><th>Ligne de base</th><td>110 à 160 bpm</td><td rowspan="3">Il manque au moins un critère de normalité, sans critère pathologique</td><td>Moins de 100 bpm</td></tr>
+<tr><th>Variabilité</th><td>5 à 25 bpm</td><td>Réduite plus de 50 min, augmentée plus de 30 min, ou sinusoïdale plus de 30 min</td></tr>
+<tr><th>Décélérations</th><td>Pas de décélérations répétitives</td><td>Tardives ou prolongées répétitives pendant plus de 30 min (plus de 20 min si variabilité réduite), ou une décélération prolongée de plus de 5 min</td></tr>
+<tr><th>Interprétation</th><td>Fœtus sans hypoxie ni acidose</td><td>Faible probabilité d'hypoxie ou d'acidose</td><td>Forte probabilité d'hypoxie ou d'acidose</td></tr>
+<tr><th>Conduite</th><td>Aucune intervention nécessaire pour améliorer l'oxygénation</td><td>Corriger les causes réversibles, surveillance rapprochée ou test complémentaire</td><td>Action immédiate sur les causes réversibles, test complémentaire, ou naissance rapide. Accident aigu : naissance immédiate</td></tr>
+</tbody></table></div>`;
+
+LESSONS.push(
+{ id:'riu', title:'Décélération prolongée et réanimation intra-utérine', dur:'12 min',
+  sum:'Les gestes simples qui sauvent, et la règle 3-6-9-12-15.',
+  html:() => `
+<p>La plupart des décélérations prolongées ont une cause réversible et récupèrent en moins de 9 minutes avec des mesures simples. Le travail consiste à <strong>agir vite, chercher la cause, et repérer tôt le fœtus qui ne récupérera pas</strong>.</p>
+<h3>Causes</h3>
+<div class="tbl-wrap"><table><thead><tr><th>Réversibles</th><th>Irréversibles : naissance sans délai</th></tr></thead>
+<tbody><tr><td>Hypotension maternelle (décubitus dorsal, rachianesthésie)<br>Hyperstimulation, hypertonie (ocytocine, misoprostol)<br>Compression prolongée du cordon</td><td>Procidence du cordon<br>Hématome rétroplacentaire<br>Rupture utérine</td></tr></tbody></table></div>
+<h3>La réanimation intra-utérine</h3>
+<ul>
+<li><strong>Position</strong> : décubitus latéral gauche. Si pas d'amélioration, essayer le côté droit ou la position genu-pectorale.</li>
+<li><strong>Arrêter l'ocytocine</strong>, retirer un dispositif de prostaglandine s'il y en a un.</li>
+<li><strong>Tocolyse</strong> si hyperstimulation ou hypertonie : le manuel cite la terbutaline 0,25 mg en sous-cutané. Utilisez le bêtamimétique et la dose de votre protocole.</li>
+<li><strong>Remplissage</strong> : 1 litre de soluté rapidement, sauf prééclampsie ou restriction hydrique.</li>
+<li><strong>Traiter l'hypotension</strong> (remplissage, vasopresseur selon le contexte).</li>
+<li><strong>Suspendre les poussées</strong> en deuxième phase.</li>
+<li><strong>Oxygène</strong> : seulement si la mère est hypoxémique. L'oxygène systématique n'est pas recommandé et peut être nuisible.</li>
+<li><strong>Toucher vaginal</strong> immédiat pour chercher une procidence et évaluer la possibilité d'une naissance par voie basse.</li>
+</ul>
+<h3>Signes qui rassurent pendant une décélération prolongée</h3>
+<ul><li>Tracé normal avant la décélération.</li><li>Variabilité conservée dans les 3 premières minutes.</li><li>RCF maintenu au-dessus de 100 bpm.</li><li>Signes de récupération dans les 6 premières minutes.</li></ul>
+<p>Avec ces signes, et sans accident aigu, environ 90 % des décélérations récupèrent en 6 minutes et 95 % en 9 minutes.</p>
+<h3>La règle 3-6-9-12-15</h3>
+${RULE_HTML}
+<p>À 15 minutes, un pH de départ à 7,20 peut être tombé vers 7,05. Si le fœtus avait déjà subi une hypoxie progressive, il part avec moins de réserve.</p>
+${T('prolongedOK', 'Décélération prolongée d\'environ 4 minutes, variabilité conservée, récupération complète : réanimation efficace.')}
+<div class="terrain"><h3>Sur le terrain</h3><p>Si le bloc est occupé ou loin, la règle s'adapte : la décision de transfert ou d'extraction doit être prise <strong>plus tôt</strong>, pas plus tard. Lancez l'appel dès la 3e minute, pendant la réanimation. Dans une procidence ou une hypoxie chronique, une tocolyse peut réduire le stress pendant l'attente du bloc.</p></div>
+`, keys:['Position, arrêt de l\'ocytocine, remplissage, tocolyse si hyperstimulation, toucher vaginal.','Pas d\'oxygène systématique.','Procidence, HRP, rupture utérine : naissance immédiate, sans attendre.','3-6-9-12-15 : appeler, corriger, transférer, inciser, naître.'] },
+
+{ id:'situations', title:'Situations particulières', dur:'14 min',
+  sum:'Infection, méconium, utérus cicatriciel, ocytocine et misoprostol, saignement, prématuré, rythme maternel.',
+  html:() => `
+<h3>Chorioamniotite et fièvre</h3>
+<p>Fièvre maternelle à 38 °C ou plus avec au moins un autre signe : tachycardie fœtale, tachycardie maternelle, utérus sensible, liquide malodorant. Le tracé montre souvent une <strong>tachycardie sans décélérations préalables</strong>, parfois une variabilité réduite. Infection et hypoxie s'aggravent mutuellement : le cerveau est plus vulnérable et le seuil d'intervention doit être plus bas. Antibiotiques et antipyrétique selon le protocole, réhydratation, surveillance continue, et évaluation de la progression du travail. Un tracé « normal » n'exclut pas une infection grave.</p>
+${T('tachy', 'Tachycardie isolée à environ 170 bpm : prenez la température de la mère.')}
+<h3>Liquide méconial</h3>
+<p>Le plus souvent physiologique à terme ou après terme (méconium clair, peu abondant, sans facteur de risque). Il devient inquiétant s'il est épais, s'il apparaît en cours de travail, ou s'il s'associe à une infection ou à des anomalies du RCF. L'hypoxie peut provoquer le passage de méconium, et le méconium épais expose au syndrome d'inhalation. Soyez plus réactif, et préparez la réanimation néonatale.</p>
+<h3>Utérus cicatriciel</h3>
+<p>Le risque de rupture est d'environ 0,5 % en travail spontané, 0,8 % sous ocytocine et 2,4 % avec des prostaglandines. Les anomalies du RCF sont souvent le <strong>premier signe</strong> de la rupture, avant la douleur ou le saignement. Signes évocateurs : décélération prolongée brutale, perte de variabilité dans les 3 premières minutes, chute de plus de 60 bpm ou sous 80 bpm, et sur le toco une hypertonie ou un <strong>arrêt soudain des contractions</strong>. Surveillance continue, prudence extrême avec l'ocytocine, et pas de misoprostol pour déclencher.</p>
+${T('rupture', 'Rupture utérine : décélérations variables, puis chute brutale et durable, variabilité effondrée, contractions qui disparaissent sur le toco.')}
+<h3>Ocytocine et déclenchement</h3>
+<p>L'ocytocine et le misoprostol n'agissent pas directement sur le fœtus : le danger vient de l'excès de contractions. Quand l'intervalle entre deux contractions tombe sous 2 à 3 minutes, le fœtus n'a plus le temps de se réoxygéner. Comptez les contractions toutes les 30 minutes. Devant une tachysystolie avec anomalies du RCF : arrêter l'ocytocine, décubitus latéral, remplissage, tocolyse si besoin. Ne pas confondre une anomalie due à l'hyperstimulation, qui se corrige, avec une indication de césarienne.</p>
+${T('hyper', 'Tachysystolie sous ocytocine : plus de 5 contractions en 10 minutes, décélérations tardives et base qui monte.')}
+<h3>Saignement pendant le travail</h3>
+<ul><li><strong>Hématome rétroplacentaire</strong> : décélérations tardives répétées au début, puis décélération prolongée ou bradycardie, utérus dur et douloureux.</li>
+<li><strong>Vasa praevia</strong> ou hémorragie fœto-maternelle aiguë : rythme sinusoïdal atypique, en dents de scie. Le saignement est fœtal : urgence absolue.</li></ul>
+<h3>Rythme sinusoïdal</h3>
+<p>Ondulation régulière de 5 à 15 bpm d'amplitude, 2 à 5 cycles par minute, sans variabilité ni accélérations. Causes : anémie fœtale (allo-immunisation rhésus, hémorragie fœto-maternelle, vasa praevia), hypoxie sévère. Un aspect pseudo-sinusoïdal bref peut suivre des opioïdes ou la succion du pouce.</p>
+${T('sinus', 'Rythme sinusoïdal.')}
+<h3>Pendant les efforts expulsifs : la classification de Melchior</h3>
+<p>Le livre « Analyse pratique du RCF » rappelle cette classification propre à l'expulsion. Plus le type est élevé, plus le pH baisse.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Type</th><th>Aspect</th><th>Conduite</th></tr></thead><tbody>
+<tr><td><b>0</b></td><td>RCF normal pendant les efforts (environ 2 % des accouchements)</td><td>Efforts poursuivis</td></tr>
+<tr><td><b>1</b></td><td>Ralentissement à chaque effort, retour à la base entre les contractions (environ 43 %)</td><td>Expectative possible sous surveillance</td></tr>
+<tr><td><b>2</b></td><td>Baisse progressive vers une bradycardie permanente, souvent avec perte des oscillations (environ 42 %)</td><td>Naissance rapide</td></tr>
+<tr><td><b>3</b></td><td>Bradycardie avec accélérations marquées à chaque contraction (3 à 4 %). Pensez aussi au pouls maternel</td><td>Naissance rapide</td></tr>
+<tr><td><b>4</b></td><td>Biphasique : normal au début, puis bradycardie terminale rapide</td><td>Naissance immédiate</td></tr>
+</tbody></table></div>
+<h3>Prématuré</h3>
+<p>Ligne de base plus haute, variabilité un peu plus faible, accélérations moins amples (au moins 10 bpm pendant 10 s avant 32 SA) et décélérations variables fréquentes : c'est l'immaturité. Mais ses réserves sont faibles et il décompense plus vite.</p>
+<h3>Le piège du pouls maternel</h3>
+<p>Le capteur peut enregistrer le cœur de la mère et donner un tracé faussement rassurant alors que le fœtus est en bradycardie, ou décédé. Signes d'alerte : base basse (60 à 100), accélérations qui coïncident avec chaque contraction ou chaque poussée en deuxième phase, « amélioration » soudaine du tracé, signal qui continue après la naissance. Toujours comparer avec le pouls maternel, et vérifier au Pinard.</p>
+${T('mhr', 'Rythme maternel enregistré à la place du RCF : base vers 95 bpm, accélérations synchrones des contractions.')}
+`, keys:['Tachycardie sans décélérations préalables : pensez infection.','Utérus cicatriciel : les anomalies du RCF sont souvent le premier signe de rupture ; pas de misoprostol.','Tachysystolie : arrêter l\'ocytocine avant de parler de césarienne.','Sinusoïdal : pensez anémie fœtale ; accélérations à chaque poussée : pensez pouls maternel.'] },
+
+{ id:'terrain', title:'Décider avec peu de moyens', dur:'10 min',
+  sum:'Une seule machine, pas de pH au scalp, bloc loin : comment adapter la surveillance et décider à temps.',
+  html:() => `
+<p>Dans beaucoup de maternités, on ne dispose pas de CTG pour chaque femme, ni de prélèvement au scalp, ni d'un bloc disponible en permanence. Ces contraintes ne changent pas la physiologie, mais elles changent le <strong>moment</strong> où il faut décider.</p>
+<h3>Répartir les moyens</h3>
+<ul>
+<li>Réservez le CTG aux femmes à haut risque : utérus cicatriciel, ocytocine ou misoprostol, prééclampsie, RCIU, fièvre, méconium épais, saignement, prématurité, siège, grossesse gémellaire, ou anomalie à l'auscultation.</li>
+<li>Les femmes à bas risque sont surveillées par auscultation intermittente bien faite. Ce n'est pas une surveillance de second choix.</li>
+<li>Si une seule machine sert plusieurs femmes à haut risque, renforcez l'auscultation chez celles qui n'ont pas le CTG, et faites tourner la machine selon le niveau de risque.</li>
+<li>En cas de coupure de courant ou de rupture de papier : passez au Pinard, sans attendre.</li>
+</ul>
+<h3>Quand il n'y a pas de pH au scalp</h3>
+<p>La <strong>stimulation digitale du scalp</strong> au toucher vaginal est un test simple. Une accélération en réponse est rassurante : une acidose est peu probable. L'absence de réponse sur un tracé anormal doit faire accélérer la décision. Ne pratiquez pas ce test pendant une décélération.</p>
+<h3>Décider tôt quand le bloc est loin</h3>
+<ul>
+<li>Additionnez les délais : décision, appel, transport, arrivée, préparation du bloc. Si ce total dépasse le temps dont le fœtus dispose, la décision doit être prise <strong>avant</strong> le stade pathologique.</li>
+<li>Les signes qui doivent faire transférer tôt : ligne de base qui monte, disparition des accélérations, décélérations répétitives malgré la réanimation, méconium épais avec anomalies, fièvre avec tachycardie, tracé d'hypoxie chronique à l'admission, stagnation du travail avec anomalies.</li>
+<li>Un tracé d'hypoxie chronique dans un poste de santé : <strong>transfert immédiat</strong>, sans épreuve de travail.</li>
+</ul>
+<h3>Pendant le transfert</h3>
+<ul>
+<li>Décubitus latéral gauche, voie veineuse et perfusion, ocytocine arrêtée.</li>
+<li>Tocolyse selon le protocole si hyperstimulation, procidence, ou délai prévisible avant le bloc.</li>
+<li>Procidence : refouler la présentation et la maintenir, position genu-pectorale ou Trendelenburg, remplissage vésical (environ 500 mL) si le protocole le prévoit.</li>
+<li>Auscultation régulière pendant le trajet, notée avec l'heure.</li>
+<li>Fiche de transfert, partogramme et tracés avec la patiente. Appeler la structure d'accueil avant le départ.</li>
+</ul>
+<div class="terrain"><h3>Transmettre en 30 secondes (SAER)</h3><p><strong>Situation</strong> : « Mme D., 26 ans, 40 SA, 7 cm, décélérations tardives répétitives depuis 40 minutes. » <strong>Antécédents</strong> : « Primigeste, ocytocine depuis 2 h, liquide teinté. » <strong>Évaluation</strong> : « Base passée de 130 à 155, plus d'accélérations ; ocytocine arrêtée, perfusion, décubitus latéral, pas d'amélioration. » <strong>Recommandation</strong> : « Je demande une césarienne en urgence, arrivée prévue dans 40 minutes. »</p></div>
+`, keys:['CTG pour le haut risque, auscultation bien faite pour le bas risque.','Stimulation du scalp : une accélération rassure.','Plus le bloc est loin, plus la décision doit être précoce.','Réanimation intra-utérine avant et pendant le transfert, avec transmission structurée.'] }
+);
+
+const ABCDE_HTML = `<ol class="ladder">
+<li><b>→</b><span>L'hypoxie commence par des <strong>décélérations</strong></span></li>
+<li><b>A</b><span><strong>Accélérations</strong> : elles disparaissent</span></li>
+<li><b>B</b><span><strong>Base</strong> : elle monte (catécholamines)</span></li>
+<li><b>C</b><span><strong>Compensation</strong> : base stable, variabilité normale</span></li>
+<li><b>D</b><span><strong>Décompensation</strong> : base instable, variabilité modifiée</span></li>
+<li><b>E</b><span><strong>Stade terminal</strong> : base en escalier, bradycardie terminale</span></li></ol>`;
+const RESSOURCES_HTML = `<div class="card prose small"><ul>
+<li>Chandraharan E (dir.). <i>Handbook of CTG Interpretation: From Patterns to Physiology</i>. Cambridge University Press, 2017. Source de la physiologie, des types d'hypoxie et de l'approche ABCDE.</li>
+<li>Berveiller P, Garabedian C, Maisonneuve E. <i>Analyse pratique du RCF. Méthodologie et cas cliniques commentés</i>. Collection Pratique en gynécologie-obstétrique, sous l'égide du CNGOF. Elsevier Masson, 2020. Source de la méthode CONTE de BAVaRDS, de la check-list d'admission et de la classification de Melchior.</li>
+<li>Ayres-de-Campos D, Spong CY, Chandraharan E. FIGO consensus guidelines on intrapartum fetal monitoring: cardiotocography. <i>Int J Gynaecol Obstet</i> 2015;131:13–24.</li>
+<li>CNGOF. Recommandations pour la pratique clinique : modalités de surveillance fœtale pendant le travail, 2007.</li>
+</ul></div>`;
+const RULE_HTML = `<div class="rule">
+<div><b>3 min</b>Décélération confirmée : appeler à l'aide, chercher la cause, commencer la réanimation</div>
+<div><b>6 min</b>Causes réversibles corrigées ; récupération attendue</div>
+<div><b>9 min</b>Pas de récupération : départ au bloc (ou décision d'extraction)</div>
+<div><b>12 min</b>Début de l'extraction</div>
+<div><b>15 min</b>Naissance</div></div>`;
+/* ===== Atelier de lecture de tracés ===== */
+const FIELDS = [
+  { k:'base', label:'B : Base', opts:[['normale','Normale (110 à 160)'],['tachy','Tachycardie (> 160)'],['brady','Bradycardie (< 110)']] },
+  { k:'acc', label:'A : Accélérations', opts:[['presentes','Présentes'],['absentes','Absentes']] },
+  { k:'var', label:'Va : Variabilité', opts:[['reduite','Réduite (< 5)'],['normale','Normale (5 à 25)'],['augmentee','Augmentée (> 25)'],['sinus','Sinusoïdale'],['cycles','Périodes calmes puis actives']] },
+  { k:'dec', label:'R : Ralentissements', opts:[['aucune','Aucun'],['precoces','Précoces'],['var','Variables typiques'],['atyp','Variables atypiques'],['tardives','Tardifs'],['prolongee','Prolongé']] },
+  { k:'dyn', label:'D : Dynamique utérine', opts:[['normale','Normale (5 CU ou moins / 10 min)'],['tachy','Tachysystolie (plus de 5 / 10 min)']] },
+  { k:'figo', label:'S : Synthèse, classification FIGO', opts:[['normal','Normal'],['suspect','Suspect'],['patho','Pathologique']] }
+];
+const EX = [
+ { p:'normal', lvl:1, ctx:'Primipare, 39 SA, travail spontané, 5 cm, liquide clair.', a:{ acc:'presentes', dyn:'normale', base:'normale', var:'normale', dec:'aucune', figo:'normal' },
+   abcde:'Pas d\'hypoxie : aucun stade.', exp:'Base stable à 140, variabilité d\'environ 10 à 15 bpm, accélérations, pas de décélérations. Fœtus bien oxygéné.', act:'Poursuivre la surveillance prévue. Si la femme est à bas risque, l\'auscultation intermittente suffisait.' },
+ { p:'tachy', lvl:1, ctx:'Rupture des membranes depuis 20 heures, 6 cm. La mère se sent chaude.', a:{ acc:'presentes', dyn:'normale', base:'tachy', var:'normale', dec:'aucune', figo:'suspect' },
+   abcde:'Pas de séquence hypoxique : la tachycardie n\'est pas précédée de décélérations. Cause infectieuse probable.', exp:'Tachycardie à environ 170 bpm avec variabilité conservée, sans décélérations qui l\'auraient précédée. La tachycardie n\'est pas une réponse à une hypoxie : pensez infection ou fièvre.', act:'Température, pouls maternel, recherche de chorioamniotite, hydratation, antibiotiques et antipyrétique selon le protocole, surveillance continue.' },
+ { p:'brady', lvl:2, ctx:'42 SA, travail spontané, liquide clair, mouvements fœtaux bien perçus.', a:{ acc:'presentes', dyn:'normale', base:'brady', var:'normale', dec:'aucune', figo:'suspect' },
+   abcde:'Pas d\'hypoxie.', exp:'Base vers 105 bpm, variabilité normale et accélérations. Chez un fœtus post-terme, la dominance du parasympathique abaisse la base. Classé suspect par la FIGO (base entre 100 et 110), mais la physiologie est rassurante.', act:'Vérifier qu\'il s\'agit bien du RCF (pouls maternel), comparer avec les tracés précédents, poursuivre la surveillance.' },
+ { p:'early', lvl:1, ctx:'Multipare, 9 cm, tête bien engagée.', a:{ acc:'absentes', dyn:'normale', base:'normale', var:'normale', dec:'precoces', figo:'normal' },
+   abcde:'Stress mécanique (tête), pas d\'hypoxie.', exp:'Décélérations peu profondes en miroir des contractions, en fin de travail avec tête engagée : compression céphalique. Variabilité normale.', act:'Aucune action spécifique. Restez attentif : en début de travail, de telles décélérations seraient suspectes d\'être mal classées.' },
+ { p:'vari', lvl:1, ctx:'Primipare, 7 cm, membranes rompues, liquide clair.', a:{ acc:'presentes', dyn:'normale', base:'normale', var:'normale', dec:'var', figo:['suspect'] },
+   abcde:'Stress mécanique bien toléré : avant le stade A.', exp:'Décélérations variables typiques : chute et retour rapides, moins de 60 s, moins de 60 bpm, épaulements. Base stable et variabilité normale : le fœtus compense bien un stress mécanique (cordon).', act:'Changer de position, surveiller l\'évolution de la base et de la variabilité. Pas d\'extraction pour ce seul motif.' },
+ { p:'atyp', lvl:2, ctx:'Primipare, 8 cm, ocytocine depuis 3 heures.', a:{ acc:'absentes', dyn:'normale', base:'normale', var:'normale', dec:'atyp', figo:['suspect','patho'] },
+   abcde:'Stade A à C : accélérations disparues, base encore stable, variabilité qui commence à baisser. Prochain changement attendu : hausse de la base.', exp:'Décélérations variables de plus de 60 s, chute de plus de 60 bpm, overshoot après la récupération, variabilité qui commence à baisser. La compression du cordon est prolongée ou s\'associe à une insuffisance placentaire. La FIGO classe les décélérations variables répétitives comme suspectes ; beaucoup d\'équipes les considèrent plus graves quand elles sont atypiques.', act:'Réanimation intra-utérine : changer de position, réduire ou arrêter l\'ocytocine, remplissage. Réévaluer dans 15 à 30 minutes ; si la base monte ou la variabilité baisse, décider de la naissance.' },
+ { p:'late', lvl:2, ctx:'Prééclampsie, RCIU estimé, 6 cm.', a:{ acc:'absentes', dyn:'normale', base:'normale', var:'reduite', dec:'tardives', figo:'patho' },
+   abcde:'Stade D : variabilité réduite avec ralentissements chémoréflexes.', exp:'Décélérations tardives répétitives, peu profondes, avec variabilité réduite. Insuffisance utéro-placentaire avec signes de décompensation.', act:'Action immédiate : décubitus latéral, arrêt de l\'ocytocine éventuelle, remplissage prudent (prééclampsie). Naissance rapide si pas d\'amélioration rapide ; dans un poste de santé, transfert immédiat.' },
+ { p:'prolonged', lvl:2, ctx:'Multipare, 8 cm, rachianesthésie posée il y a 10 minutes.', a:{ acc:'presentes', dyn:'normale', base:'normale', var:'normale', dec:'prolongee', figo:'patho' },
+   abcde:'Hypoxie aiguë, hors séquence progressive : règle 3-6-9-12-15.', exp:'Tracé normal avant, puis décélération prolongée de plus de 5 minutes. L\'horaire évoque une hypotension maternelle après anesthésie.', act:'Règle 3-6-9-12-15 : décubitus latéral, remplissage, traitement de l\'hypotension, arrêt de l\'ocytocine, toucher vaginal (procidence). Sans récupération à 9 minutes, départ au bloc.' },
+ { p:'prolongedOK', lvl:2, ctx:'Primipare, 6 cm, après un changement de position sur le dos.', a:{ acc:'presentes', dyn:'normale', base:'normale', var:'normale', dec:'prolongee', figo:'suspect' },
+   abcde:'Hypoxie aiguë brève et récupérée.', exp:'Décélération d\'environ 4 minutes, au-dessus de 100 bpm, variabilité conservée, récupération complète. Moins de 5 minutes : suspect selon la FIGO.', act:'Décubitus latéral, rechercher et corriger la cause, surveiller. Pas d\'extraction si le tracé redevient normal.' },
+ { p:'sub', lvl:3, ctx:'Dilatation complète, poussées depuis 45 minutes, ocytocine en cours.', a:{ acc:'absentes', dyn:['normale','tachy'], base:'normale', var:'normale', dec:['atyp','var','prolongee'], figo:['suspect','patho'] },
+   abcde:'Hypoxie subaiguë : la séquence s\'accélère, le stade D peut arriver en quelques dizaines de minutes.', exp:'Les décélérations durent plus de 90 secondes et le fœtus passe moins de 30 secondes à sa base entre elles : hypoxie subaiguë. Le pH peut baisser de 0,01 toutes les 2 à 3 minutes. La physiologie compte ici plus que l\'étiquette FIGO.', act:'Arrêter l\'ocytocine, suspendre les poussées, décubitus latéral, tocolyse si besoin. Si pas d\'amélioration rapide : extraction instrumentale si les conditions sont réunies, sinon césarienne.' },
+ { p:'gradual', lvl:3, ctx:'Primipare, ocytocine pour stagnation à 6 cm. Tracé de 40 minutes.', a:{ acc:['presentes','absentes'], dyn:'normale', base:['tachy','normale'], var:'reduite', dec:'tardives', figo:'patho' },
+   abcde:'Séquence complète : ralentissements, puis A, B, C, et début du stade D.', exp:'Séquence complète de l\'hypoxie progressive : accélérations au début, décélérations, disparition des accélérations, base de 132 à 165, puis perte de variabilité. La décompensation commence.', act:'Arrêter l\'ocytocine, réanimation intra-utérine, et naissance rapide : la perte de variabilité après la hausse de base indique que le fœtus épuise ses défenses.' },
+ { p:'chronic', lvl:3, ctx:'41 SA + 4 j, mouvements fœtaux diminués depuis 2 jours, admission en tout début de travail. Tracé de 30 minutes.', a:{ acc:'absentes', dyn:'normale', base:'normale', var:'reduite', dec:'tardives', figo:'patho' },
+   abcde:'Hypoxie chronique : réserves déjà épuisées, proche du stade D dès l\'admission.', exp:'Base à 158 (haute pour le terme), variabilité quasi absente, petites décélérations tardives, aucun cycle ni accélération sur 30 minutes. Hypoxie chronique : le fœtus n\'a pas de réserve.', act:'Pas d\'épreuve de travail ni de déclenchement. Naissance rapide par césarienne ; dans un poste de santé, transfert immédiat avec tocolyse si contractions.' },
+ { p:'preterm', lvl:3, ctx:'Retard de croissance sévère, admission tardive, tracé de 30 minutes.', a:{ acc:'absentes', dyn:'normale', base:['normale','brady'], var:'reduite', dec:'tardives', figo:'patho' },
+   abcde:'Stade E : base qui descend.', exp:'Variabilité absente, décélérations peu profondes, et base qui descend de 122 à 96 : le myocarde s\'épuise. Tracé préterminal.', act:'Naissance immédiate par la voie la plus rapide. Préparer la réanimation néonatale.' },
+ { p:'sinus', lvl:2, ctx:'Femme rhésus négatif, non suivie, 36 SA. Tracé de 20 minutes.', a:{ acc:'absentes', dyn:'normale', base:'normale', var:'sinus', dec:'aucune', figo:['suspect','patho'] },
+   abcde:'Anémie fœtale : hors séquence ABCDE.', exp:'Ondulation régulière et lisse d\'environ 13 bpm, 3 cycles par minute, sans variabilité vraie ni accélérations : rythme sinusoïdal. Anémie fœtale probable (allo-immunisation). Pathologique s\'il dure plus de 30 minutes.', act:'Avis spécialisé urgent, préparation de la naissance et de la réanimation néonatale, sang compatible.' },
+ { p:'salt', lvl:3, ctx:'Dilatation complète, poussées dirigées, ocytocine à dose élevée.', a:{ acc:'absentes', dyn:['normale','tachy'], base:'normale', var:'augmentee', dec:'var', figo:['suspect','patho'] },
+   abcde:'Stade D : variabilité saltatoire, signe de décompensation rapide.', exp:'Variabilité de plus de 25 bpm (saltatoire) avec décélérations : hypoxie qui évolue rapidement, souvent liée aux poussées et à l\'hyperstimulation.', act:'Arrêter l\'ocytocine, suspendre les poussées, décubitus latéral. Si le tracé ne s\'améliore pas, naissance rapide.' },
+ { p:'hyper', lvl:2, ctx:'Primipare, ocytocine augmentée il y a 1 heure.', a:{ acc:'absentes', dyn:'tachy', base:'normale', var:'normale', dec:'tardives', figo:['suspect','patho'] },
+   abcde:'Stade B : accélérations absentes et base qui monte sous l\'effet des catécholamines.', exp:'Comptez les contractions : environ 6 à 7 en 10 minutes. Tachysystolie avec décélérations tardives et base qui monte de 141 à 153. La cause est l\'excès de contractions, et elle est corrigeable.', act:'Arrêter l\'ocytocine, décubitus latéral, remplissage, tocolyse si persistance. Reprendre plus tard à dose plus faible si le tracé se normalise.' },
+ { p:'sleep', lvl:2, ctx:'Grossesse normale, 4 cm. Tracé de 40 minutes.', a:{ acc:'presentes', dyn:'normale', base:'normale', var:'cycles', dec:'aucune', figo:'normal' },
+   abcde:'Pas d\'hypoxie : cycle de sommeil.', exp:'Variabilité réduite pendant environ 22 minutes, sans décélérations, puis retour d\'une variabilité normale et d\'accélérations. C\'est un cycle de sommeil.', act:'Aucune action. Devant une variabilité réduite isolée, prolongez l\'enregistrement et cherchez un cycle avant de conclure.' }
+];
+
+/* ===== Banque de questions ===== */
+const THEMES = { meth:'CONTE de BAVaRDS et ABCDE', base:'Ligne de base', var:'Variabilité et accélérations', dec:'Décélérations', hyp:'Types d\'hypoxie', ai:'Auscultation intermittente', riu:'Réanimation intra-utérine', sit:'Situations particulières', ter:'Contexte de travail' };
+const Q = [
+ { th:'meth', q:'Dans « CONTE de BAVaRDS », que désigne « CONTE » ?', o:['La conduite à tenir','Le contexte obstétrical, maternel et fœtal','Les contractions','Le contrôle de qualité du tracé'], a:1, e:'CONTExte : terme, antécédents, pathologies, saignement, fièvre, analgésie, liquide, avancement du travail, ocytocine.' },
+ { th:'meth', q:'Dans « CONTE de BAVaRDS », la lettre D correspond à :', o:['Décélérations','Durée du tracé','Dynamique utérine','Dilatation'], a:2, e:'D = Dynamique utérine : nombre, durée et tonus des contractions. Les classifications ne la prennent pas en compte, d\'où son ajout.' },
+ { th:'meth', q:'Pourquoi les auteurs ont-ils ajouté le contexte et la dynamique utérine à l\'analyse du RCF ?', o:['Pour allonger la lecture','Parce que les classifications FIGO et CNGOF n\'en tiennent pas compte, alors qu\'ils influencent le risque d\'acidose','Parce que le RCF est inutile','Pour remplacer le partogramme'], a:1, e:'Le risque d\'acidose dépend aussi de la mère et du travail (cicatrice, méconium, ocytocine, temps de repos entre les contractions).' },
+ { th:'meth', q:'Pour le « R » de BAVaRDS, que faut-il préciser en plus du type de ralentissement ?', o:['La couleur du papier','Le mécanisme : baroréflexe ou chémoréflexe','Le nom du capteur','L\'heure du dernier repas'], a:1, e:'Baroréflexe : chute et retour rapides (cordon). Chémoréflexe : retour lent, après la contraction (hypoxie).' },
+ { th:'meth', q:'Check-list d\'arrivée : une seule case de contexte cochée, ou un seul « non » au RCF d\'admission. Conclusion ?', o:['Rien à signaler','Situation à risque d\'acidose : surveillance rapprochée','Césarienne immédiate','Transfert systématique'], a:1, e:'La vignette d\'admission classe la situation à risque d\'acidose et impose une surveillance rapprochée.' },
+ { th:'meth', q:'Dans l\'approche ABCDE, par quoi commence l\'hypoxie progressive ?', o:['Par une hausse de la base','Par des décélérations','Par une perte de variabilité','Par une bradycardie'], a:1, e:'Les décélérations viennent d\'abord. Puis A (accélérations disparaissent), B (la base monte), C, D, E.' },
+ { th:'meth', q:'Que signifie la lettre B dans l\'approche ABCDE ?', o:['Bradycardie','La base monte (catécholamines)','Baroréflexe','Bas risque'], a:1, e:'B = Baseline : la ligne de base augmente sous l\'effet des catécholamines, souvent lentement.' },
+ { th:'meth', q:'Quel tableau correspond au stade C (stress compensé) ?', o:['Base stable et variabilité normale malgré des décélérations','Base en escalier','Variabilité absente','Accélérations nombreuses sans décélération'], a:0, e:'Le cerveau et le cœur restent bien oxygénés. Même un tracé « pathologique » peut être compensé.' },
+ { th:'meth', q:'Quel est le signe du stade D (décompensation) ?', o:['Apparition d\'accélérations','Base instable et variabilité modifiée (réduite, absente ou saltatoire)','Base qui baisse vers 120 avec variabilité normale','Contractions plus espacées'], a:1, e:'La variabilité reflète les centres du cerveau : sa modification après une phase de compensation marque la décompensation.' },
+ { th:'meth', q:'Un fœtus a des décélérations, plus d\'accélérations, et sa base est passée de 130 à 150. Quel est le prochain changement attendu si rien n\'est fait ?', o:['Retour des accélérations','Perte de variabilité (stade D)','Rythme sinusoïdal','Disparition des décélérations'], a:1, e:'Il est au stade B ou C. Sans action, le prochain changement est la décompensation : variabilité qui se modifie.' },
+ { th:'meth', q:'À quel stade ABCDE faut-il idéalement agir quand le bloc est loin ?', o:['Au stade E','Au stade D','Dès le stade B (base qui monte)','Jamais avant la bradycardie'], a:2, e:'Le stade B laisse encore le temps de corriger la cause ou de transférer. Au stade D, le temps manque.' },
+ { th:'meth', q:'Que représente le stade E ?', o:['Expulsion','End stage : myocarde épuisé, base en escalier, bradycardie terminale','Échographie','Enregistrement externe'], a:1, e:'C\'est le stade terminal : naissance immédiate.' },
+ { th:'sit', q:'Classification de Melchior (efforts expulsifs) : quel type permet de poursuivre les efforts sous surveillance ?', o:['Type 1 : ralentissements à chaque effort avec retour à la base entre les contractions','Type 2 : bradycardie permanente','Type 3 : bradycardie avec accélérations à chaque contraction','Type 4 : normal puis bradycardie terminale'], a:0, e:'Les types 0 et 1 gardent une base conservée. Les types 2, 3 et 4 imposent une naissance rapide.' },
+
+ { th:'base', q:'Quelle est la ligne de base normale d\'un fœtus à terme ?', o:['100 à 150 bpm','110 à 160 bpm','120 à 170 bpm','110 à 180 bpm'], a:1, e:'La ligne de base normale est de 110 à 160 bpm, estimée sur 5 à 10 minutes en dehors des accélérations et décélérations.' },
+ { th:'base', q:'Pendant le travail, la ligne de base passe de 120 à 155 bpm en 2 heures, après l\'apparition de décélérations. Que traduit cette hausse ?', o:['Rien, elle reste sous 160','Une réponse aux catécholamines au cours d\'une hypoxie progressive','Un cycle de sommeil','Un enregistrement du pouls maternel'], a:1, e:'Une hausse de la base précédée de décélérations traduit la libération de catécholamines face à une hypoxie progressive. La tendance compte plus que le seuil de 160.' },
+ { th:'base', q:'Mère fébrile à 38,6 °C, RCF à 170 bpm avec variabilité normale, aucune décélération depuis le début du tracé. Hypothèse principale ?', o:['Hypoxie aiguë','Infection ou fièvre maternelle','Hypoxie chronique','Bloc cardiaque'], a:1, e:'Une tachycardie sans décélérations préalables évoque une cause non hypoxique : infection (chorioamniotite), fièvre, déshydratation.' },
+ { th:'base', q:'À 42 SA, la base est à 110 bpm avec une variabilité normale et des accélérations. Interprétation ?', o:['Bradycardie pathologique : extraction','Probablement physiologique, liée à la maturité du parasympathique','Hypoxie chronique','Rythme sinusoïdal'], a:1, e:'Le parasympathique domine avec l\'avancée du terme : une base basse avec variabilité normale et accélérations est rassurante. Vérifiez quand même le pouls maternel.' },
+ { th:'base', q:'À partir de quelle durée parle-t-on de tachycardie ou de bradycardie de base ?', o:['Plus de 1 minute','Plus de 3 minutes','Plus de 10 minutes','Plus de 30 minutes'], a:2, e:'Il faut une anomalie qui persiste plus de 10 minutes. Une chute brutale de plus de 3 minutes est une décélération prolongée.' },
+ { th:'var', q:'Quelle est la variabilité normale ?', o:['2 à 10 bpm','5 à 25 bpm','10 à 40 bpm','Plus de 25 bpm'], a:1, e:'Une variabilité de 5 à 25 bpm indique que le système nerveux autonome fonctionne bien.' },
+ { th:'var', q:'Variabilité à 3 bpm depuis 25 minutes, aucune décélération, des accélérations au début du tracé. Quelle conduite ?', o:['Césarienne en urgence','Probable sommeil : poursuivre l\'enregistrement et chercher un cycle','Oxygène à la mère','Ignorer définitivement'], a:1, e:'Une variabilité réduite isolée, sans décélérations, évoque d\'abord le sommeil calme, qui dure en général moins de 50 minutes.' },
+ { th:'var', q:'Lequel de ces médicaments peut réduire la variabilité ?', o:['Ocytocine','Péthidine (morphinique)','Paracétamol','Amoxicilline'], a:1, e:'Les dépresseurs du système nerveux central (péthidine, morphiniques, sulfate de magnésium) peuvent réduire la variabilité.' },
+ { th:'var', q:'En deuxième phase, la variabilité dépasse 25 bpm avec des décélérations. Que faire en premier ?', o:['Encourager des poussées plus fortes','Arrêter l\'ocytocine et suspendre les poussées','Rien, c\'est un signe de bonne santé','Donner de la péthidine'], a:1, e:'Le rythme saltatoire avec décélérations peut traduire une hypoxie qui évolue vite. Il faut réduire le stress : arrêt de l\'ocytocine, pause des poussées.' },
+ { th:'var', q:'Quelle est la définition d\'une accélération à terme ?', o:['Hausse d\'au moins 10 bpm pendant 10 s','Hausse d\'au moins 15 bpm pendant au moins 15 s','Hausse d\'au moins 25 bpm pendant 1 min','Toute hausse au-dessus de 160'], a:1, e:'Au moins 15 bpm pendant au moins 15 secondes. Avant 32 SA, on accepte 10 bpm pendant 10 s.' },
+ { th:'var', q:'Que signifie la présence d\'accélérations ?', o:['Fœtus probablement non hypoxique','Compression du cordon','Infection','Hyperstimulation'], a:0, e:'Les accélérations reflètent l\'intégrité du système nerveux somatique et signent un fœtus sans hypoxie.' },
+ { th:'var', q:'Une perte de variabilité qui survient après des décélérations et une hausse de la ligne de base signifie :', o:['Un sommeil','Le début de la décompensation du système nerveux central','Une amélioration','Un artefact'], a:1, e:'C\'est l\'étape où les défenses s\'épuisent et où le cerveau est moins bien perfusé. Il faut agir vite.' },
+ { th:'dec', q:'Quel est le mécanisme des décélérations tardives ?', o:['Compression de la tête','Compression du cordon par barorécepteurs','Insuffisance utéro-placentaire détectée par les chimiorécepteurs','Mouvements fœtaux'], a:2, e:'La baisse d\'O₂ et la hausse du CO₂ stimulent les chimiorécepteurs, d\'où une décélération retardée par rapport à la contraction.' },
+ { th:'dec', q:'Quel est le mécanisme des décélérations variables ?', o:['Compression du cordon, réponse des barorécepteurs','Anémie fœtale','Compression de la tête','Médicaments'], a:0, e:'La compression du cordon élève brutalement la tension fœtale ; les barorécepteurs ralentissent aussitôt le cœur.' },
+ { th:'dec', q:'Une décélération qui commence et finit avec la contraction, avec son nadir au pic, est :', o:['Tardive','Précoce','Variable atypique','Prolongée'], a:1, e:'C\'est la décélération précoce, en miroir de la contraction, due à la compression céphalique.' },
+ { th:'dec', q:'Lequel de ces signes n\'est PAS une caractéristique de décélération variable atypique ?', o:['Durée de plus de 60 s','Overshoot après la décélération','Présence d\'épaulements','Retour lent à la base'], a:2, e:'Les épaulements sont au contraire le signe d\'une variable typique. Leur perte est un critère atypique.' },
+ { th:'dec', q:'Quand dit-on que des décélérations sont répétitives ?', o:['Plus de 2 par heure','Associées à plus de 50 % des contractions','Plus de 10 au total','Dès la première'], a:1, e:'Selon la FIGO, elles sont répétitives quand elles accompagnent plus de la moitié des contractions.' },
+ { th:'dec', q:'Quelle proportion des décélérations du travail sont des variables ?', o:['Environ 10 %','Environ 30 %','Environ 50 %','80 à 90 %'], a:3, e:'Les décélérations variables sont de loin les plus fréquentes : 80 à 90 %.' },
+ { th:'dec', q:'À partir de quelle durée une décélération est-elle dite prolongée ?', o:['30 s','1 min','3 min','10 min'], a:2, e:'Au-delà de 3 minutes. Selon la FIGO, une décélération prolongée de plus de 5 minutes rend le tracé pathologique.' },
+ { th:'hyp', q:'Règle 3-6-9-12-15 : que doit-on faire à 9 minutes si la décélération ne récupère pas ?', o:['Attendre encore 6 minutes','Transférer au bloc ou décider d\'une extraction','Donner de l\'oxygène','Réaliser un nouveau toucher'], a:1, e:'À 9 minutes sans signe de récupération, la patiente part au bloc, pour commencer l\'extraction à 12 minutes et faire naître l\'enfant vers 15 minutes.' },
+ { th:'hyp', q:'Quels signes rendent une récupération probable pendant une décélération prolongée ?', o:['Tracé anormal avant la décélération','Tracé normal avant et variabilité conservée dans les 3 premières minutes','Chute sous 60 bpm','Contractions qui s\'arrêtent'], a:1, e:'Un tracé normal avant, une variabilité conservée dans les 3 premières minutes, un RCF au-dessus de 100 bpm et des signes de récupération avant 6 minutes sont rassurants.' },
+ { th:'hyp', q:'Quelle est la définition de l\'hypoxie subaiguë ?', o:['Une seule décélération de 10 min','Moins de 30 s à la ligne de base et plus de 90 s en décélération','Base haute sans variabilité dès l\'admission','Rythme sinusoïdal'], a:1, e:'Le fœtus passe la plupart du temps en décélération et n\'a plus le temps de se réoxygéner. Le pH baisse d\'environ 0,01 toutes les 2 à 3 minutes.' },
+ { th:'hyp', q:'En hypoxie aiguë, le pH baisse d\'environ 0,01 par minute. Après 15 minutes, un pH initial de 7,20 serait d\'environ :', o:['7,18','7,15','7,05','6,80'], a:2, e:'0,01 × 15 = 0,15 : le pH passe de 7,20 à 7,05. D\'où l\'objectif de naissance en 15 minutes.' },
+ { th:'hyp', q:'Dans quel ordre apparaissent les signes de l\'hypoxie progressive ?', o:['Perte de variabilité, décélérations, hausse de base','Décélérations, perte des accélérations, hausse de la base, perte de variabilité','Hausse de base, accélérations, décélérations','Bradycardie, puis décélérations'], a:1, e:'Le fœtus se défend d\'abord (décélérations, arrêt des activités non essentielles, catécholamines), puis décompense (perte de variabilité).' },
+ { th:'hyp', q:'Tracé d\'admission : base à 158 à 41 SA, variabilité absente, petites décélérations tardives, aucun cycle. Conduite ?', o:['Déclenchement au misoprostol','Épreuve de travail sous surveillance','Naissance rapide, sans épreuve de travail','Revoir dans 4 heures'], a:2, e:'C\'est un tracé d\'hypoxie chronique : le fœtus n\'a pas de réserve et décompensera vite sous contractions.' },
+ { th:'hyp', q:'Quels sont les trois accidents aigus qui imposent la naissance sans attendre ?', o:['Fièvre, méconium, tachycardie','Procidence du cordon, hématome rétroplacentaire, rupture utérine','Hypotension, hyperstimulation, position','Sommeil, péthidine, prématurité'], a:1, e:'Ces trois causes ne se corrigent pas par la réanimation intra-utérine. Il ne faut pas attendre la règle des 9 minutes.' },
+ { th:'ai', q:'En auscultation intermittente, quand faut-il compter le RCF ?', o:['Pendant la contraction, 15 secondes','Pendant 1 minute, immédiatement après une contraction','À n\'importe quel moment, 30 secondes','Seulement pendant les poussées'], a:1, e:'Juste après la contraction, pendant une minute complète, pour dépister une décélération qui n\'a pas encore récupéré.' },
+ { th:'ai', q:'Selon le manuel, à quelle fréquence ausculter en deuxième phase ?', o:['Toutes les 5 minutes','Toutes les 15 minutes','Toutes les 30 minutes','Toutes les heures'], a:0, e:'Toutes les 15 minutes en phase active et toutes les 5 minutes en deuxième phase. Suivez aussi le protocole national.' },
+ { th:'ai', q:'Pourquoi prendre le pouls maternel à chaque auscultation ?', o:['Pour dépister une anémie','Pour être sûr de ne pas compter le cœur de la mère','Pour calculer la variabilité','Ce n\'est pas utile'], a:1, e:'Le pouls maternel, surtout en deuxième phase, peut être confondu avec le RCF. Les deux chiffres doivent être différents et notés.' },
+ { th:'ai', q:'Comment noter le RCF sur le partogramme ?', o:['Une fourchette, par exemple 130 à 150','Un seul chiffre moyen','Le mot « normal »','Seulement s\'il est anormal'], a:1, e:'Un seul chiffre permet de voir la tendance. Une fourchette masque une hausse progressive.' },
+ { th:'ai', q:'Qu\'est-ce que l\'auscultation intermittente ne permet PAS d\'évaluer ?', o:['La ligne de base','Les accélérations','La variabilité et le type de décélération','La présence de décélérations'], a:2, e:'Ce n\'est pas son rôle. Elle repère le fœtus qui a besoin d\'une évaluation plus poussée.' },
+ { th:'ai', q:'À chaque auscultation après une contraction, vous entendez une « accélération ». Que suspecter ?', o:['Un fœtus en excellente santé','Des overshoots après des décélérations variables atypiques','Un cycle de sommeil','Une erreur sans importance'], a:1, e:'Les accélérations juste après les contractions sont physiologiquement peu probables en travail avancé : il faut un CTG pour exclure des décélérations atypiques.' },
+ { th:'riu', q:'L\'oxygène à la mère est-il recommandé de façon systématique devant un RCF anormal ?', o:['Oui, toujours','Non, seulement si la mère est hypoxémique','Oui, à 15 L/min pendant tout le travail','Seulement en deuxième phase'], a:1, e:'L\'oxygène systématique n\'est pas recommandé et peut être nuisible (vasoconstriction placentaire), surtout en cas de RCIU.' },
+ { th:'riu', q:'Chez quelle patiente faut-il être prudent avec un remplissage rapide d\'un litre ?', o:['Primipare en bonne santé','Patiente avec prééclampsie','Patiente fébrile','Patiente sous ocytocine'], a:1, e:'En cas de prééclampsie, le risque d\'œdème pulmonaire impose un remplissage prudent.' },
+ { th:'riu', q:'Tachysystolie sous ocytocine avec décélérations tardives. Première mesure ?', o:['Augmenter l\'ocytocine pour finir vite','Arrêter l\'ocytocine','Césarienne immédiate','Antibiotiques'], a:1, e:'La cause est l\'excès de contractions : on arrête l\'ocytocine, on met en décubitus latéral, on remplit, et on ajoute une tocolyse si besoin.' },
+ { th:'riu', q:'Le décubitus latéral gauche n\'améliore pas les décélérations variables. Que faire ?', o:['Remettre la patiente sur le dos','Essayer le côté droit ou la position genu-pectorale','Arrêter toute surveillance','Faire pousser'], a:1, e:'Un changement de position peut aussi aggraver une compression du cordon : essayez d\'autres positions.' },
+ { th:'riu', q:'Que permet la tocolyse en cas de procidence du cordon quand le bloc n\'est pas immédiatement disponible ?', o:['De poursuivre le travail','De réduire la compression du cordon pendant les contractions en attendant la naissance','De remplacer la césarienne','De faire remonter le cordon'], a:1, e:'La tocolyse supprime les contractions et réduit le stress hypoxique en attendant l\'extraction, qui reste urgente.' },
+ { th:'sit', q:'Chez une femme avec utérus cicatriciel, quel est souvent le premier signe d\'une rupture utérine ?', o:['Saignement abondant','Anomalie du RCF, souvent une décélération prolongée','Fièvre','Hypertension'], a:1, e:'Les anomalies du RCF précèdent souvent les signes classiques. Un arrêt soudain des contractions sur le toco est aussi évocateur.' },
+ { th:'sit', q:'Utérus cicatriciel, col défavorable à 41 SA. Le misoprostol est-il un bon choix pour déclencher ?', o:['Oui, c\'est la méthode de référence','Non, il augmente nettement le risque de rupture','Oui, à forte dose','Oui, s\'il n\'y a pas de fièvre'], a:1, e:'Le risque de rupture passe d\'environ 0,5 % en travail spontané à 2,4 % avec les prostaglandines. Le misoprostol est à éviter sur utérus cicatriciel.' },
+ { th:'sit', q:'Un rythme sinusoïdal doit d\'abord faire penser à :', o:['Une infection','Une anémie fœtale','Un sommeil','Une compression de la tête'], a:1, e:'Allo-immunisation rhésus, hémorragie fœto-maternelle, vasa praevia. Un aspect bref peut suivre des opioïdes.' },
+ { th:'sit', q:'Chez un prématuré de 30 SA, lequel de ces aspects est attendu ?', o:['Base plus basse qu\'à terme','Base plus haute et variabilité un peu plus faible','Aucune décélération','Rythme sinusoïdal'], a:1, e:'L\'immaturité du parasympathique donne une base plus haute. Ses réserves sont faibles : il décompense plus vite.' },
+ { th:'sit', q:'En deuxième phase, le tracé montre des accélérations à chaque poussée et une base vers 95 bpm. Que suspecter ?', o:['Un fœtus très actif','L\'enregistrement du pouls maternel','Une hypoxie chronique','Une chorioamniotite'], a:1, e:'Le pouls maternel accélère pendant les efforts, alors qu\'un fœtus décélère plutôt. Vérifiez au Pinard et avec le pouls maternel.' },
+ { th:'sit', q:'Selon la FIGO, quand parle-t-on de tachysystolie ?', o:['Plus de 3 contractions en 10 min','Plus de 5 contractions en 10 min, en moyenne sur 30 min','Plus de 8 contractions en 10 min','Toute contraction de plus de 60 s'], a:1, e:'Plus de 5 contractions par 10 minutes, en moyenne sur 30 minutes.' },
+ { th:'sit', q:'Quand le méconium doit-il inquiéter ?', o:['Toujours, même clair à 41 SA','S\'il est épais, d\'apparition récente, ou associé à une infection ou à un RCF anormal','Jamais','Seulement chez le prématuré'], a:1, e:'Le méconium clair à terme est souvent physiologique. Épais ou associé à d\'autres anomalies, il abaisse le seuil d\'intervention.' },
+ { th:'ter', q:'Un CTG est classé pathologique, mais la base est stable et la variabilité normale. Quelle attitude est la plus juste ?', o:['Césarienne immédiate dans tous les cas','Chercher et corriger la cause, et surveiller de près','Ne rien faire','Arrêter l\'enregistrement'], a:1, e:'Tant que la base est stable et la variabilité normale, le cerveau est probablement bien oxygéné : on corrige la cause (position, ocytocine, hypotension) et on réévalue.' },
+ { th:'ter', q:'Pas de pH au scalp disponible. Quel test simple peut aider devant un tracé douteux ?', o:['La stimulation digitale du scalp : une accélération est rassurante','Un test d\'urine','Une échographie de la vessie','La prise de tension'], a:0, e:'Une accélération en réponse à la stimulation rend une acidose peu probable. Ne la pratiquez pas pendant une décélération.' },
+ { th:'ter', q:'Le bloc de référence est à 1 h 30 de route. Un tracé devient suspect (base qui monte, décélérations répétées) malgré la réanimation. Quand transférer ?', o:['Quand le tracé devient franchement pathologique','Maintenant, en tenant compte du délai total','À dilatation complète','Après 4 heures d\'observation'], a:1, e:'Plus le délai est long, plus la décision doit être précoce. Le transfert se fait avec réanimation intra-utérine et surveillance pendant le trajet.' },
+ { th:'ter', q:'Vous n\'avez qu\'une machine CTG. Qui doit en bénéficier en priorité ?', o:['La patiente à bas risque qui vient d\'arriver','La patiente avec utérus cicatriciel sous ocytocine','La patiente qui le demande','Celle qui est la plus proche de la machine'], a:1, e:'La machine va aux femmes à haut risque. Les femmes à bas risque sont bien surveillées par auscultation intermittente.' },
+ { th:'ter', q:'Coupure de courant pendant l\'enregistrement d\'une femme sous ocytocine. Que faire ?', o:['Attendre le retour du courant','Arrêter l\'ocytocine et ausculter au Pinard après chaque contraction','Augmenter l\'ocytocine','Arrêter toute surveillance'], a:1, e:'Sans surveillance continue possible, on réduit le risque (arrêt ou réduction de l\'ocytocine selon le protocole) et on passe à une auscultation rapprochée.' }
+];
+/* ===== Cas cliniques ===== */
+const CASES = [
+{ id:'pinard', title:'Au poste de santé, avec un Pinard', place:'Poste de santé rural, pas de CTG, centre de référence à 1 h 30 de route', lvl:1,
+  intro:'Mme A., 24 ans, deuxième geste, 39 SA. Grossesse suivie, sans complication. Elle arrive à 5 cm, contractions toutes les 4 minutes, membranes intactes.',
+  steps:[
+  { txt:'Vous préparez la surveillance fœtale du travail.', q:'Quelle méthode choisissez-vous ?', o:[
+    { t:'Écouter 15 secondes pendant une contraction, toutes les heures', fb:'Pendant la contraction, on ne peut pas dépister une décélération qui persiste après. Et une heure est beaucoup trop espacé.' },
+    { t:'Auscultation intermittente : 1 minute juste après une contraction, toutes les 15 minutes, avec le pouls maternel', ok:true, fb:'C\'est la méthode adaptée au bas risque. Notez un seul chiffre sur le partogramme et cherchez une accélération lors d\'un mouvement.' },
+    { t:'Transférer pour obtenir un CTG continu', fb:'Chez une femme à bas risque, le CTG continu n\'améliore pas le pronostic et le transfert n\'est pas justifié.' } ] },
+  { txt:'Voici vos relevés des 2 dernières heures. Température 37,1 °C, liquide clair après rupture spontanée à 7 cm. Les deux derniers relevés comportent une décélération entendue après la contraction (D).', ia:[{ h:'14h00', v:135 }, { h:'14h15', v:135 }, { h:'14h30', v:140 }, { h:'14h45', v:140 }, { h:'15h00', v:145 }, { h:'15h15', v:150 }, { h:'15h30', v:152, d:1 }, { h:'15h45', v:155, d:1 }],
+    q:'Comment interprétez-vous ces relevés ?', o:[
+    { t:'Tout est normal : toutes les valeurs sont entre 110 et 160', fb:'Les valeurs sont dans les normes, mais la base a monté de 20 bpm et des décélérations apparaissent. C\'est la tendance qui compte.' },
+    { t:'Une hypoxie d\'installation progressive est possible : décélérations et base qui monte', ok:true, fb:'Exactement. Les décélérations suivies d\'une hausse de base sont le début de la séquence de défense du fœtus.' },
+    { t:'Une chorioamniotite certaine', fb:'Sans fièvre et avec des décélérations qui précèdent la hausse, l\'hypoxie est plus probable. Restez attentif à la température.' } ] },
+  { txt:'Elle est à 7 cm. Le centre de référence est à 1 h 30 de route, une ambulance est disponible.', q:'Quelle est la meilleure conduite ?', o:[
+    { t:'Attendre la dilatation complète, l\'accouchement est proche', fb:'À 7 cm chez une deuxième geste, il reste plusieurs heures. Avec 1 h 30 de route, attendre que le tracé s\'aggrave serait trop tard.' },
+    { t:'Réanimation intra-utérine, réévaluer rapidement, et organiser le transfert tôt si les anomalies persistent', ok:true, fb:'Décubitus latéral gauche, perfusion, vessie vide, auscultation rapprochée. Si la décélération se reproduit, partez maintenant : le délai de route impose de décider avant le stade pathologique.' },
+    { t:'Commencer de l\'ocytocine pour accélérer le travail', fb:'L\'ocytocine augmenterait le stress hypoxique. Elle n\'a pas sa place devant ces signes, surtout sans surveillance continue.' } ] },
+  { txt:'Les décélérations persistent. Vous décidez du transfert.', q:'Que faites-vous pendant le trajet ?', o:[
+    { t:'Décubitus latéral, perfusion, auscultation régulière notée avec l\'heure, partogramme et fiche de transfert, appel préalable à la structure d\'accueil', ok:true, fb:'C\'est complet. Utilisez une transmission structurée (SAER) à l\'arrivée.' },
+    { t:'Allonger la patiente sur le dos pour le confort du transport', fb:'Le décubitus dorsal comprime l\'aorte et la veine cave et diminue la perfusion placentaire.' },
+    { t:'Arrêter la surveillance pendant le trajet', fb:'Le fœtus peut s\'aggraver en route. L\'auscultation reste possible au Pinard ou au Doppler.' } ] }
+  ],
+  keys:['L\'auscultation intermittente bien faite est la bonne méthode chez une femme à bas risque.','Un seul chiffre par écoute, sur le partogramme : c\'est la tendance qui alerte.','Plus la structure de référence est loin, plus le transfert doit être décidé tôt.'] },
+
+{ id:'ocyto', title:'Ocytocine et tachysystolie', place:'Hôpital de district, un CTG en salle', lvl:1,
+  intro:'Mme B., 22 ans, primigeste, 40 SA. Stagnation à 6 cm depuis 2 heures : ocytocine débutée. Une heure plus tard, la sage-femme vous appelle pour le tracé.',
+  steps:[
+  { txt:'Voici les 20 dernières minutes.', trace:'hyper', q:'Quel est votre diagnostic ?', o:[
+    { t:'Tracé normal', fb:'Comptez les contractions : il y en a 6 à 7 en 10 minutes, avec des décélérations tardives.' },
+    { t:'Tachysystolie avec décélérations tardives et base qui monte', ok:true, fb:'Oui. L\'excès de contractions empêche la réoxygénation entre elles. La cause est identifiée et réversible.' },
+    { t:'Hypoxie chronique', fb:'Le tracé avait une variabilité conservée et la base était normale au départ. Il s\'agit d\'un stress récent lié aux contractions.' } ] },
+  { txt:'Variabilité encore conservée, liquide clair.', q:'Quelle est votre première mesure ?', o:[
+    { t:'Césarienne immédiate', fb:'Prématuré : la cause est corrigeable. Beaucoup de césariennes « pour anomalie du RCF » sont en fait des hyperstimulations non corrigées.' },
+    { t:'Arrêter l\'ocytocine, décubitus latéral gauche, remplissage, tocolyse si les contractions persistent', ok:true, fb:'C\'est la réanimation intra-utérine adaptée. Réévaluez le tracé dans les minutes qui suivent.' },
+    { t:'Oxygène au masque à haut débit', fb:'L\'oxygène systématique n\'est pas recommandé. Il faut traiter la cause : l\'excès de contractions.' } ] },
+  { txt:'Trente minutes plus tard : 3 contractions en 10 minutes, plus de décélérations, accélérations revenues.', trace:'hyperFixed', q:'Et maintenant ?', o:[
+    { t:'Reprendre l\'ocytocine à dose plus faible, sous surveillance continue, en visant pas plus de 4 à 5 contractions en 10 minutes', ok:true, fb:'Le fœtus a récupéré. On peut reprendre prudemment, en recomptant les contractions toutes les 30 minutes.' },
+    { t:'Reprendre à la dose précédente', fb:'Cette dose a provoqué la tachysystolie : il faut repartir plus bas.' },
+    { t:'Césarienne, puisqu\'il y a eu des anomalies', fb:'Le tracé est redevenu normal : pas d\'indication fœtale à ce stade.' } ] }
+  ],
+  keys:['Comptez toujours les contractions : plus de 5 en 10 minutes est une tachysystolie.','Arrêter l\'ocytocine avant de parler de césarienne.','Un tracé corrigé permet de reprendre prudemment.'] },
+
+{ id:'procidence', title:'Chute brutale après la rupture des membranes', place:'Maternité de centre de santé, bloc opératoire à 25 minutes', lvl:2,
+  intro:'Mme C., 30 ans, troisième geste, 39 SA, présentation céphalique haute et mobile. À 6 cm, vous rompez les membranes. Liquide abondant.',
+  steps:[
+  { txt:'Deux minutes après la rupture, le RCF chute et ne remonte pas.', trace:'prolapse', q:'Quel est votre premier geste ?', o:[
+    { t:'Attendre 9 minutes selon la règle 3-6-9-12-15', fb:'Le contexte (présentation haute, rupture, liquide abondant) fait suspecter un accident aigu. Il faut examiner tout de suite.' },
+    { t:'Toucher vaginal immédiat à la recherche d\'une procidence du cordon', ok:true, fb:'Oui. Vous sentez une anse de cordon battante dans le vagin.' },
+    { t:'Mettre de l\'ocytocine pour accélérer', fb:'L\'ocytocine aggraverait la compression du cordon.' } ] },
+  { txt:'Procidence du cordon confirmée. Col à 6 cm.', q:'Quelle est la conduite ?', o:[
+    { t:'Refouler la présentation et la maintenir, position genu-pectorale ou Trendelenburg, appeler, préparer une césarienne en urgence', ok:true, fb:'C\'est un accident irréversible : la naissance doit être immédiate. La main qui refoule reste en place jusqu\'à l\'extraction.' },
+    { t:'Remettre le cordon dans l\'utérus et poursuivre le travail', fb:'Le replacement du cordon n\'est pas une solution sûre ; la naissance urgente est indiquée.' },
+    { t:'Faire pousser la patiente', fb:'À 6 cm, la voie basse n\'est pas possible rapidement.' } ] },
+  { txt:'Le bloc est à 25 minutes : l\'équipe doit être appelée et la salle préparée.', q:'Que faites-vous en attendant ?', o:[
+    { t:'Maintenir le refoulement, remplissage vésical si prévu par le protocole, tocolyse, et transfert immédiat avec surveillance', ok:true, fb:'Le remplissage vésical et la tocolyse réduisent la compression pendant les contractions. Ils font gagner du temps, mais ne remplacent pas l\'extraction.' },
+    { t:'Retirer la main pour ne pas gêner le transport', fb:'Le cordon serait de nouveau comprimé par la présentation.' },
+    { t:'Attendre que l\'équipe arrive avant de bouger', fb:'Chaque minute compte : lancez le transfert pendant que l\'équipe se prépare.' } ] }
+  ],
+  keys:['Une chute brutale juste après une rupture des membranes : toucher vaginal immédiat.','Procidence, HRP, rupture utérine : ne pas attendre les 9 minutes.','Refoulement, remplissage vésical et tocolyse font gagner du temps quand le bloc est loin.'] },
+
+{ id:'cicatrice', title:'Utérus cicatriciel en travail', place:'Hôpital régional, bloc disponible', lvl:2,
+  intro:'Mme D., 28 ans, une césarienne il y a 18 mois. Travail spontané à 39 SA, tentative de voie basse acceptée. À 7 cm, elle se plaint d\'une douleur continue entre les contractions.',
+  steps:[
+  { txt:'Voici le tracé des 20 dernières minutes.', trace:'rupture', q:'Que suspectez-vous ?', o:[
+    { t:'Un simple épisode de compression du cordon', fb:'La décélération est profonde, durable, la variabilité s\'effondre, et les contractions disparaissent sur le toco : ce n\'est pas une simple compression.' },
+    { t:'Une rupture utérine', ok:true, fb:'Oui. Décélération prolongée sous 80 bpm, perte de variabilité dans les 3 premières minutes, arrêt brutal des contractions et douleur continue : tableau typique.' },
+    { t:'Un cycle de sommeil', fb:'Un sommeil ne provoque pas de chute brutale du RCF.' } ] },
+  { txt:'La mère est pâle, le pouls à 118.', q:'Quelle est la conduite ?', o:[
+    { t:'Attendre 9 minutes pour voir si le RCF récupère', fb:'La rupture utérine est un accident irréversible : la règle des 9 minutes ne s\'applique pas.' },
+    { t:'Laparotomie en extrême urgence, réanimation maternelle, sang demandé', ok:true, fb:'C\'est une urgence vitale pour la mère et l\'enfant.' },
+    { t:'Tocolyse et surveillance', fb:'La tocolyse ne traite pas une rupture.' } ] },
+  { txt:'Question de prévention : la même patiente, lors d\'une prochaine grossesse, est à 41 SA avec un col défavorable.', q:'Le misoprostol est-il adapté pour la déclencher ?', o:[
+    { t:'Oui, c\'est le moins cher', fb:'Le risque de rupture est nettement augmenté avec les prostaglandines sur utérus cicatriciel.' },
+    { t:'Non, il faut l\'éviter sur utérus cicatriciel', ok:true, fb:'Rupture : environ 0,5 % en travail spontané, 0,8 % sous ocytocine, 2,4 % avec prostaglandines. Discutez d\'une autre méthode ou d\'une césarienne programmée selon le protocole.' } ] }
+  ],
+  keys:['Sur utérus cicatriciel, le RCF est souvent le premier signe de la rupture.','Arrêt brutal des contractions sur le toco : pensez rupture.','Pas de misoprostol sur utérus cicatriciel.'] },
+
+{ id:'fievre', title:'Fièvre et tachycardie fœtale', place:'Hôpital de district', lvl:2,
+  intro:'Mme E., 19 ans, primigeste, 38 SA. Rupture des membranes il y a 22 heures, venue tardivement. Température 38,6 °C, pouls 110, liquide teinté et malodorant. Col à 4 cm.',
+  steps:[
+  { txt:'Voici le tracé d\'admission.', trace:'tachy', q:'Comment l\'interprétez-vous ?', o:[
+    { t:'Hypoxie aiguë', fb:'Il n\'y a ni décélération prolongée ni chute brutale.' },
+    { t:'Tachycardie d\'origine infectieuse : chorioamniotite clinique', ok:true, fb:'Fièvre, tachycardie maternelle et fœtale, liquide malodorant : critères de chorioamniotite clinique. La tachycardie n\'est pas précédée de décélérations.' },
+    { t:'Tracé normal, rien à faire', fb:'Une base au-dessus de 160 n\'est pas normale, et le contexte infectieux est grave même si la variabilité est conservée.' } ] },
+  { txt:'Vous débutez la prise en charge.', q:'Quelle conduite est la plus adaptée ?', o:[
+    { t:'Antibiotiques IV et antipyrétique selon le protocole, hydratation, surveillance continue, et seuil d\'intervention plus bas', ok:true, fb:'L\'infection rend le cerveau plus vulnérable à l\'hypoxie. Il faut aussi évaluer la progression du travail.' },
+    { t:'Césarienne immédiate sans traitement', fb:'L\'infection se traite d\'abord ; la voie d\'accouchement dépend de l\'évolution du travail et du RCF.' },
+    { t:'Ocytocine à dose élevée pour accélérer, sans antibiotiques', fb:'Les antibiotiques sont urgents. L\'ocytocine éventuelle doit être prudente car un fœtus infecté tolère moins bien le stress.' } ] },
+  { txt:'Trois heures plus tard : col à 5 cm seulement. Le tracé a changé.', trace:'infect2', q:'Que décidez-vous ?', o:[
+    { t:'Poursuivre le travail encore 4 heures', fb:'Infection, décélérations nouvelles, variabilité qui baisse et travail qui avance peu : le fœtus ne doit pas rester exposé.' },
+    { t:'Naissance rapide, en général par césarienne, avec pédiatre prévenu', ok:true, fb:'L\'association infection et hypoxie aggrave le risque de lésion cérébrale. La lenteur du travail plaide pour une césarienne.' },
+    { t:'Arrêter les antibiotiques', fb:'Ils doivent être poursuivis.' } ] }
+  ],
+  keys:['Tachycardie sans décélérations préalables : pensez infection.','Infection plus hypoxie : seuil d\'intervention plus bas.','Un tracé « pas trop mauvais » n\'exclut pas une infection grave.'] },
+
+{ id:'chronique', title:'Mouvements fœtaux diminués à 41 SA', place:'Centre de santé, CTG disponible, bloc à l\'hôpital régional à 45 min', lvl:3,
+  intro:'Mme F., 35 ans, quatrième geste, 41 SA + 4 jours. Elle sent moins bouger son bébé depuis 2 jours. Contractions irrégulières. Col à 2 cm.',
+  steps:[
+  { txt:'Voici le tracé de 30 minutes à l\'admission.', trace:'chronic', q:'Quelle est votre interprétation ?', o:[
+    { t:'Un cycle de sommeil, il faut attendre', fb:'Un sommeil dure en général moins de 50 minutes et s\'accompagne d\'une base normale. Ici la base est haute pour le terme et il y a des décélérations.' },
+    { t:'Hypoxie chronique : base haute pour le terme, variabilité absente, petites décélérations tardives, aucun cycle', ok:true, fb:'C\'est un fœtus sans réserve, qui décompensera vite sous contractions.' },
+    { t:'Tracé normal pour un post-terme', fb:'Un post-terme a plutôt une base plus basse, pas à 158.' } ] },
+  { txt:'Le col est défavorable.', q:'Quelle est la conduite ?', o:[
+    { t:'Déclenchement au misoprostol', fb:'Les contractions provoquées aggraveraient rapidement l\'hypoxie.' },
+    { t:'Transfert immédiat pour césarienne, tocolyse si contractions, décubitus latéral', ok:true, fb:'La naissance rapide est indiquée. La tocolyse réduit le stress des contractions pendant le transfert.' },
+    { t:'Refaire un tracé demain matin', fb:'Ce fœtus est en danger maintenant.' } ] },
+  { txt:'La patiente demande pourquoi on ne peut pas « essayer » la voie basse.', q:'Que lui répondez-vous en substance ?', o:[
+    { t:'Que le bébé est déjà fatigué et que les contractions risquent de le mettre en danger avant la naissance', ok:true, fb:'Une explication simple et honnête aide la patiente et la famille à accepter un transfert urgent.' },
+    { t:'Que c\'est le règlement', fb:'Elle a besoin de comprendre pour consentir. Expliquez le pourquoi.' } ] }
+  ],
+  keys:['Mouvements diminués : faire un tracé et le lire dans son contexte.','Hypoxie chronique à l\'admission : pas d\'épreuve de travail.','Tocolyse et transfert immédiat quand le bloc est loin.'] },
+
+{ id:'poussees', title:'Deuxième phase qui se prolonge', place:'Hôpital de district, ventouse disponible', lvl:2,
+  intro:'Mme G., 25 ans, primigeste, 40 SA. Dilatation complète depuis 1 h 30, poussées dirigées depuis 45 minutes, ocytocine en cours. Tête à la partie basse, variété antérieure.',
+  steps:[
+  { txt:'Voici le tracé des 20 dernières minutes.', trace:'push', q:'Comment interprétez-vous ce tracé ?', o:[
+    { t:'Décélérations précoces sans gravité', fb:'Elles durent plus de 90 secondes et le fœtus n\'a presque plus de temps à sa ligne de base : ce ne sont pas des précoces.' },
+    { t:'Hypoxie subaiguë : moins de 30 s à la base, plus de 90 s en décélération', ok:true, fb:'Le pH peut baisser de 0,01 toutes les 2 à 3 minutes : en 20 minutes, de 7,25 à 7,15.' },
+    { t:'Rythme maternel', fb:'La base est autour de 150 à 158 et il y a des décélérations, pas des accélérations à chaque poussée.' } ] },
+  { txt:'La base commence à monter.', q:'Quelle est votre première action ?', o:[
+    { t:'Encourager à pousser plus fort pour finir vite', fb:'Les poussées aggravent l\'hypoxie. On ne force pas sans évaluer les conditions d\'une extraction.' },
+    { t:'Arrêter l\'ocytocine, suspendre les poussées, décubitus latéral', ok:true, fb:'Laisser au fœtus le temps de récupérer entre les contractions. Réévaluer en quelques minutes.' },
+    { t:'Attendre une heure de plus', fb:'L\'hypoxie subaiguë s\'aggrave vite ; il faut agir maintenant.' } ] },
+  { txt:'Après 10 minutes, le tracé ne s\'améliore pas. Tête à la partie basse, variété occipito-pubienne, vessie vide.', q:'Que décidez-vous ?', o:[
+    { t:'Extraction par ventouse, pédiatre ou personne formée à la réanimation présente', ok:true, fb:'Les conditions sont réunies pour une extraction instrumentale rapide.' },
+    { t:'Transfert pour césarienne à 1 heure', fb:'Avec une tête à la partie basse, la voie basse instrumentale est plus rapide et plus sûre ici.' },
+    { t:'Reprendre les poussées sans ocytocine pendant 1 heure', fb:'Le tracé ne s\'est pas amélioré malgré les mesures : il faut faire naître.' } ] }
+  ],
+  keys:['En deuxième phase, l\'hypoxie évolue plus vite.','Arrêter l\'ocytocine et suspendre les poussées est la première mesure.','Si les conditions sont réunies, l\'extraction instrumentale est souvent le plus rapide.'] },
+
+{ id:'maternel', title:'Le tracé trop beau', place:'Salle d\'accouchement, CTG externe', lvl:3,
+  intro:'Mme H., 31 ans, deuxième geste, 40 SA. Dilatation complète, elle pousse depuis 30 minutes. Le tracé montrait des décélérations variables profondes. Depuis 10 minutes, il « s\'est amélioré ».',
+  steps:[
+  { txt:'Voici les 20 dernières minutes.', trace:'mhr', q:'Qu\'est-ce qui doit vous alerter ?', o:[
+    { t:'Rien, le fœtus a récupéré', fb:'Une « amélioration » soudaine, une base vers 95 bpm et des accélérations synchrones des poussées sont des signes d\'enregistrement du pouls maternel.' },
+    { t:'Une base vers 95 bpm et des accélérations à chaque contraction : probable pouls maternel', ok:true, fb:'Le cœur maternel accélère pendant les efforts. Un fœtus, lui, décélère plutôt pendant les poussées.' },
+    { t:'Un rythme sinusoïdal', fb:'Ce n\'est pas une ondulation régulière : les « accélérations » suivent les contractions.' } ] },
+  { txt:'Vous prenez le pouls radial : 96 par minute, synchrone du tracé.', q:'Que faites-vous ?', o:[
+    { t:'Ausculter au Pinard ou au Doppler directement sur le dos fœtal, en palpant le pouls maternel', ok:true, fb:'Vous entendez un cœur fœtal à 70 bpm. Il faut faire naître rapidement : extraction instrumentale si possible.' },
+    { t:'Repositionner le capteur et continuer à pousser sans vérification', fb:'Il faut d\'abord savoir quel est le vrai RCF.' },
+    { t:'Arrêter la surveillance, l\'accouchement est proche', fb:'C\'est précisément à ce moment que les drames passent inaperçus.' } ] }
+  ],
+  keys:['Une amélioration soudaine en deuxième phase doit faire suspecter le pouls maternel.','Comparez toujours avec le pouls maternel.','Vérifiez au Pinard : il entend le cœur fœtal, pas l\'enregistreur.'] },
+
+{ id:'triage', title:'Une seule machine pour trois femmes', place:'Hôpital de district, une seule machine CTG fonctionnelle', lvl:2,
+  intro:'Il est 2 h du matin. Vous êtes de garde avec une aide-soignante. Trois femmes sont en travail : Mme I., 26 ans, multipare, bas risque, 5 cm. Mme J., 29 ans, une césarienne antérieure, ocytocine débutée pour stagnation. Mme K., 21 ans, rupture des membranes depuis 18 heures, température 38,2 °C.',
+  steps:[
+  { txt:'Vous devez répartir la surveillance.', q:'Qui reçoit le CTG en premier ?', o:[
+    { t:'Mme I., car elle est arrivée la première', fb:'Elle est à bas risque : l\'auscultation intermittente lui convient.' },
+    { t:'Mme J., utérus cicatriciel sous ocytocine', ok:true, fb:'C\'est la situation à plus haut risque d\'accident aigu (rupture, hyperstimulation) : la surveillance continue est essentielle.' },
+    { t:'Personne, la machine doit être économisée', fb:'Le CTG sert justement aux femmes à haut risque.' } ] },
+  { txt:'Mme K. est aussi à risque, mais n\'a pas de machine.', q:'Comment la surveillez-vous ?', o:[
+    { t:'Auscultation rapprochée après chaque contraction, toutes les 15 minutes, température et pouls, antibiotiques, et CTG dès qu\'il se libère', ok:true, fb:'Surveillance renforcée et traitement de l\'infection. Si une anomalie apparaît, elle devient prioritaire pour le CTG.' },
+    { t:'Une auscultation toutes les 2 heures', fb:'C\'est trop espacé pour une femme fébrile.' },
+    { t:'Rien, elle n\'a pas de contractions fortes', fb:'Une infection peut évoluer vite : il faut la traiter et surveiller.' } ] },
+  { txt:'À 3 h, l\'auscultation de Mme I. retrouve une décélération après une contraction.', q:'Que faites-vous ?', o:[
+    { t:'L\'ignorer, elle est à bas risque', fb:'Une décélération entendue fait changer la catégorie de risque.' },
+    { t:'Réanimation intra-utérine, réécouter après la prochaine contraction, et réévaluer qui a le plus besoin de la machine', ok:true, fb:'Le risque change avec le temps : la répartition des moyens aussi. Notez tout avec l\'heure.' } ] }
+  ],
+  keys:['Le CTG va d\'abord aux femmes à haut risque.','Sans machine, l\'auscultation renforcée reste une vraie surveillance.','Le risque change pendant le travail : réévaluez la répartition.'] }
+];
+const QR_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 65 65" class="qr" role="img" aria-label="QR code : coordonnées de l'auteur"><path fill="#fff" d="M0 0h65v65h-65z"/><path class="qrline" stroke="#000" d="M2 2.5h7m1 0h1m7 0h1m2 0h1m4 0h1m1 0h1m3 0h1m1 0h2m2 0h2m1 0h5m3 0h2m2 0h2m1 0h7m-61 1h1m5 0h1m2 0h2m1 0h1m3 0h1m2 0h1m5 0h1m2 0h1m3 0h1m1 0h3m1 0h1m1 0h3m2 0h1m3 0h1m1 0h2m1 0h1m5 0h1m-61 1h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h1m1 0h1m1 0h2m1 0h1m3 0h1m1 0h2m1 0h4m1 0h4m3 0h2m1 0h1m1 0h5m1 0h1m1 0h3m1 0h1m-61 1h1m1 0h3m1 0h1m1 0h3m2 0h1m3 0h2m1 0h1m4 0h1m2 0h1m1 0h1m4 0h3m3 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-61 1h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h1m2 0h3m2 0h1m3 0h6m3 0h1m1 0h1m2 0h1m3 0h1m1 0h2m1 0h2m2 0h1m1 0h3m1 0h1m-61 1h1m5 0h1m9 0h1m2 0h4m3 0h1m1 0h1m3 0h1m3 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m3 0h1m5 0h1m-61 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-49 1h3m5 0h2m1 0h1m4 0h1m3 0h5m1 0h1m1 0h2m3 0h5m2 0h1m-53 1h4m2 0h1m1 0h1m1 0h1m1 0h1m6 0h1m1 0h2m1 0h1m1 0h8m1 0h1m2 0h3m2 0h1m2 0h2m4 0h2m2 0h3m1 0h1m-61 1h2m7 0h1m1 0h1m1 0h2m2 0h4m1 0h3m3 0h2m1 0h1m9 0h2m4 0h3m3 0h4m1 0h2m-58 1h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h3m3 0h2m2 0h2m1 0h1m2 0h1m1 0h2m4 0h2m1 0h1m1 0h3m5 0h2m1 0h3m-57 1h2m1 0h1m2 0h1m1 0h1m1 0h1m1 0h4m2 0h1m1 0h2m2 0h1m1 0h2m4 0h3m2 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h2m1 0h4m-57 1h5m1 0h6m2 0h3m1 0h1m4 0h1m3 0h1m5 0h3m3 0h2m2 0h1m2 0h5m1 0h2m1 0h2m1 0h1m-59 1h2m3 0h2m2 0h1m3 0h1m1 0h5m1 0h1m1 0h1m4 0h1m2 0h1m1 0h1m1 0h2m6 0h1m3 0h3m1 0h1m1 0h3m1 0h2m-61 1h1m5 0h1m2 0h2m1 0h2m1 0h1m3 0h1m1 0h1m4 0h1m3 0h1m2 0h1m1 0h1m1 0h7m5 0h4m2 0h1m2 0h2m-60 1h2m1 0h3m3 0h2m2 0h1m3 0h2m1 0h6m3 0h1m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m2 0h3m1 0h1m1 0h3m1 0h1m1 0h1m2 0h1m-58 1h5m1 0h2m1 0h2m1 0h2m5 0h3m1 0h2m1 0h2m2 0h1m8 0h5m4 0h1m1 0h1m1 0h5m1 0h1m-58 1h1m3 0h1m1 0h2m1 0h1m3 0h3m3 0h5m1 0h1m2 0h1m2 0h1m5 0h1m2 0h1m1 0h3m3 0h3m3 0h1m1 0h2m-57 1h1m1 0h1m3 0h1m3 0h1m2 0h3m2 0h1m2 0h2m1 0h1m1 0h2m1 0h8m4 0h1m1 0h2m1 0h1m6 0h1m1 0h2m-61 1h4m4 0h1m1 0h2m2 0h1m2 0h2m1 0h3m1 0h4m1 0h1m1 0h1m1 0h4m1 0h1m3 0h1m2 0h1m2 0h1m5 0h2m1 0h1m-57 1h1m2 0h1m1 0h1m3 0h3m1 0h1m2 0h1m2 0h3m1 0h1m2 0h1m2 0h2m3 0h1m1 0h1m1 0h2m1 0h1m3 0h1m2 0h2m9 0h1m-59 1h1m4 0h1m3 0h3m1 0h1m3 0h1m1 0h2m1 0h1m1 0h1m1 0h5m2 0h3m3 0h3m4 0h2m1 0h1m1 0h5m-58 1h1m5 0h1m4 0h1m1 0h4m1 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h5m3 0h1m1 0h4m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m-58 1h2m2 0h1m1 0h1m1 0h2m4 0h2m1 0h1m4 0h2m2 0h2m3 0h6m3 0h4m1 0h1m1 0h1m1 0h1m2 0h2m1 0h5m-61 1h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h2m1 0h1m3 0h1m4 0h1m2 0h6m4 0h2m3 0h8m1 0h1m1 0h2m1 0h1m-53 1h2m1 0h1m2 0h2m1 0h1m2 0h1m1 0h1m2 0h4m3 0h2m1 0h1m1 0h2m5 0h1m2 0h1m1 0h2m4 0h1m1 0h2m-59 1h2m2 0h10m1 0h2m4 0h2m1 0h1m3 0h1m3 0h1m4 0h1m1 0h1m1 0h1m4 0h2m2 0h2m1 0h3m2 0h2m-59 1h1m1 0h2m3 0h1m3 0h1m2 0h3m5 0h1m1 0h1m2 0h3m1 0h2m6 0h5m1 0h1m3 0h1m9 0h1m-61 1h1m2 0h6m2 0h1m1 0h2m6 0h1m2 0h3m1 0h5m1 0h1m2 0h1m1 0h1m1 0h5m4 0h1m1 0h5m1 0h2m-60 1h5m3 0h2m2 0h1m2 0h2m1 0h1m3 0h2m1 0h4m3 0h1m1 0h2m3 0h3m3 0h2m2 0h1m1 0h2m3 0h1m3 0h1m-61 1h5m1 0h1m1 0h1m2 0h1m1 0h1m4 0h4m3 0h1m2 0h1m1 0h1m1 0h5m1 0h3m2 0h1m1 0h4m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m-60 1h4m3 0h3m4 0h4m1 0h2m2 0h5m3 0h2m2 0h3m2 0h1m3 0h1m3 0h1m2 0h1m3 0h1m2 0h1m-60 1h1m1 0h7m2 0h4m1 0h1m2 0h2m1 0h2m3 0h6m2 0h1m3 0h2m2 0h1m1 0h3m2 0h7m3 0h1m-59 1h1m2 0h1m2 0h1m1 0h1m5 0h1m2 0h1m4 0h3m1 0h1m2 0h3m2 0h2m1 0h1m1 0h5m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m-58 1h1m2 0h2m1 0h1m2 0h1m3 0h1m2 0h1m3 0h1m4 0h1m3 0h1m4 0h1m1 0h1m7 0h1m1 0h1m2 0h1m6 0h2m-53 1h1m4 0h4m1 0h1m1 0h1m8 0h1m1 0h2m4 0h1m1 0h1m1 0h1m2 0h1m6 0h1m2 0h1m3 0h6m-60 1h11m1 0h8m4 0h1m1 0h1m2 0h2m2 0h5m2 0h1m1 0h1m3 0h3m1 0h2m3 0h1m1 0h1m1 0h1m-61 1h4m1 0h1m1 0h1m1 0h4m1 0h2m1 0h6m2 0h1m1 0h2m2 0h3m1 0h1m1 0h3m4 0h2m3 0h2m1 0h2m1 0h6m-61 1h2m1 0h2m1 0h4m1 0h2m8 0h1m1 0h2m1 0h1m1 0h2m1 0h1m3 0h1m1 0h2m2 0h3m4 0h6m3 0h1m1 0h1m-60 1h1m1 0h2m1 0h1m2 0h2m1 0h2m3 0h4m1 0h3m2 0h1m1 0h1m2 0h1m3 0h2m1 0h3m1 0h1m2 0h3m1 0h1m2 0h1m2 0h1m3 0h2m-60 1h2m2 0h4m1 0h2m1 0h2m1 0h2m2 0h1m2 0h3m3 0h1m1 0h3m4 0h2m2 0h3m1 0h1m2 0h2m4 0h1m2 0h1m-59 1h4m4 0h3m4 0h3m2 0h1m2 0h1m1 0h1m1 0h1m2 0h1m2 0h2m6 0h1m3 0h3m3 0h1m1 0h1m3 0h1m2 0h1m-60 1h3m1 0h2m2 0h2m1 0h5m3 0h9m3 0h1m1 0h1m1 0h1m1 0h2m3 0h3m3 0h2m2 0h3m2 0h1m1 0h1m-60 1h1m1 0h1m1 0h1m1 0h4m3 0h3m2 0h1m1 0h4m1 0h2m3 0h2m2 0h2m1 0h1m1 0h1m2 0h1m4 0h1m1 0h5m2 0h1m-55 1h1m1 0h2m1 0h1m2 0h1m5 0h1m1 0h1m2 0h1m1 0h1m7 0h1m1 0h2m3 0h3m3 0h3m1 0h1m2 0h1m3 0h1m-57 1h1m2 0h1m1 0h1m2 0h2m1 0h2m2 0h1m3 0h1m1 0h7m2 0h1m2 0h1m3 0h1m2 0h5m4 0h1m2 0h1m2 0h1m1 0h1m-56 1h1m1 0h1m1 0h4m3 0h1m2 0h2m3 0h2m3 0h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h2m2 0h1m1 0h1m1 0h2m1 0h1m1 0h2m-56 1h2m5 0h1m2 0h2m2 0h1m3 0h2m4 0h2m1 0h1m2 0h1m2 0h1m1 0h1m1 0h3m2 0h3m3 0h1m1 0h1m2 0h1m2 0h4m-61 1h3m1 0h1m1 0h2m3 0h1m1 0h2m2 0h2m3 0h1m1 0h1m2 0h2m1 0h1m2 0h1m1 0h2m5 0h2m1 0h1m1 0h5m2 0h1m1 0h1m3 0h1m-61 1h1m1 0h2m3 0h2m2 0h2m1 0h1m4 0h2m3 0h1m3 0h3m1 0h2m3 0h2m4 0h1m3 0h1m1 0h2m3 0h1m1 0h1m3 0h1m-59 1h5m1 0h1m2 0h1m1 0h1m1 0h5m2 0h1m1 0h1m3 0h5m1 0h1m2 0h2m1 0h4m6 0h4m1 0h1m3 0h1m-60 1h3m1 0h1m2 0h4m1 0h2m1 0h1m6 0h2m3 0h1m3 0h1m2 0h1m1 0h2m2 0h3m1 0h1m1 0h1m2 0h4m4 0h1m-58 1h4m2 0h1m3 0h2m2 0h1m1 0h1m4 0h1m1 0h4m1 0h5m1 0h1m4 0h1m4 0h3m2 0h2m1 0h5m1 0h2m-52 1h1m4 0h4m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m3 0h1m1 0h1m2 0h1m1 0h3m1 0h1m1 0h3m4 0h1m3 0h3m1 0h1m-61 1h7m4 0h4m2 0h1m4 0h3m2 0h2m1 0h1m1 0h2m2 0h1m1 0h1m7 0h1m1 0h1m1 0h3m1 0h1m1 0h5m-61 1h1m5 0h1m3 0h1m2 0h1m2 0h5m2 0h6m3 0h1m2 0h4m1 0h2m2 0h5m1 0h1m1 0h1m3 0h2m1 0h2m-61 1h1m1 0h3m1 0h1m3 0h1m1 0h2m3 0h2m3 0h1m2 0h1m2 0h6m5 0h4m2 0h3m1 0h2m1 0h5m2 0h2m-61 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m3 0h1m2 0h5m1 0h3m6 0h2m4 0h1m5 0h1m2 0h2m3 0h1m3 0h1m-61 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h2m1 0h2m3 0h2m1 0h1m2 0h1m1 0h2m1 0h2m1 0h1m3 0h1m3 0h5m-60 1h1m5 0h1m1 0h2m2 0h1m2 0h3m1 0h1m1 0h2m2 0h1m2 0h1m7 0h1m2 0h1m3 0h3m2 0h2m1 0h3m1 0h1m1 0h2m-59 1h7m1 0h2m1 0h8m2 0h1m3 0h1m4 0h2m1 0h1m2 0h1m6 0h1m3 0h3m2 0h1m2 0h1m1 0h4"/></svg>`;
+/* ===== Application ===== */
+const ICONS = {
+  accueil:'<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/>',
+  lecons:'<path d="M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-5a3 3 0 0 0-3 3"/><path d="M20 5v13h-6"/>',
+  traces:'<path d="M2 13h4l2-6 3 11 3-8 2 3h6"/>',
+  quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/>',
+  cas:'<path d="M9 4h6v3H9zM6 6h3M15 6h3v15H6V6"/><path d="M9 12h6M9 16h4"/>',
+  memo:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>'
+};
+const NAV = [['accueil','Accueil'],['lecons','Leçons'],['traces','Tracés'],['quiz','Quiz'],['cas','Cas'],['memo','Mémo']];
+function buildNav(){
+  const top = NAV.map(([k, l]) => `<a href="#${k}" data-k="${k}">${k === 'cas' ? 'Cas cliniques' : k === 'traces' ? 'Lire un tracé' : k === 'memo' ? 'Aide-mémoire' : l}</a>`).join('');
+  const bot = NAV.map(([k, l]) => `<a href="#${k}" data-k="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>${l}</a>`).join('');
+  document.getElementById('navTop').innerHTML = top; document.getElementById('navBot').innerHTML = bot;
+}
+function setNav(section){ document.querySelectorAll('#navTop a, #navBot a').forEach(a => { if (a.dataset.k === section) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); }
+const view = () => document.getElementById('view');
+const lvlPill = l => `<span class="pill ${l === 1 ? 'ok' : l === 2 ? 'warn' : 'bad'}">${l === 1 ? 'Débutant' : l === 2 ? 'Intermédiaire' : 'Avancé'}</span>`;
+const done = b => b ? '<span class="pill acc">Fait</span>' : '';
+
+/* ---- Page de garde ---- */
+function bookCover(){
+  return `<div class="book-wrap"><div class="book" role="img" aria-label="Couverture : RCF en pratique, par le Pr Mamour GUEYE">
+    <div class="book-top"><span>Formation en salle de naissance</span></div>
+    <div class="book-title"><h1>RCF<br>en pratique</h1><p>Lire le rythme cardiaque fœtal et savoir quoi faire, dans nos conditions de travail</p></div>
+    <div class="book-strip">${renderCTG(P.cover)}</div>
+    <ul class="book-tags"><li>CONTE de BAVaRDS</li><li>ABCDE</li><li>FIGO 2015</li><li>Pinard</li></ul>
+    <div class="book-foot"><div class="book-author"><b>Pr Mamour GUEYE</b><span>Professeur Titulaire des Universités du Sénégal</span></div><div class="book-qr">${QR_SVG}</div></div>
+  </div></div>`;
+}
+function vCover(){
+  view().innerHTML = `<section class="cover2">
+    ${bookCover()}
+    <div class="stack cover2-side">
+      <span class="eyebrow">Formation à la surveillance fœtale</span>
+      <p class="lead">Leçons courtes, tracés à interpréter, quiz corrigés et cas cliniques de terrain, avec les méthodes CONTE de BAVaRDS et ABCDE.</p>
+      <div class="row"><a class="btn" href="#accueil">Ouvrir le livre →</a><a class="btn ghost" href="#lecons">Voir les leçons</a></div>
+    </div></section>`;
+}
+/* ---- Accueil ---- */
+function vHome(){
+  const nl = Object.keys(STORE.lessons).length, nt = Object.keys(STORE.traces).length, nc = Object.keys(STORE.cases).length;
+  const pct = (a, b) => Math.round(100 * a / b);
+  view().innerHTML = `<div class="stack-lg">
+  <section class="hero">
+    <div class="stack">
+      <span class="eyebrow">Formation à la surveillance fœtale</span>
+      <h1>Lire le rythme cardiaque fœtal, et savoir quoi faire</h1>
+      <p class="lead">Des leçons courtes, des tracés à interpréter, un quiz et des cas cliniques pensés pour nos salles de naissance : auscultation au Pinard, une seule machine, bloc parfois loin.</p>
+      <div class="row"><a class="btn" href="#lecon-physio">Commencer la première leçon</a><a class="btn ghost" href="#traces">S'entraîner sur des tracés</a></div>
+    </div>
+    ${T('normal', 'Un tracé normal. Tous les tracés de l\'application sont simulés à partir de la physiologie, pour l\'entraînement.')}
+  </section>
+  <section class="stack">
+    <h2>Votre progression</h2>
+    <div class="stats">
+      <a class="stat" href="#lecons"><b>${nl}/${LESSONS.length}</b><span>leçons lues</span><div class="bar"><i style="width:${pct(nl, LESSONS.length)}%"></i></div></a>
+      <a class="stat" href="#traces"><b>${nt}/${EX.length}</b><span>tracés interprétés</span><div class="bar"><i style="width:${pct(nt, EX.length)}%"></i></div></a>
+      <a class="stat" href="#cas"><b>${nc}/${CASES.length}</b><span>cas résolus</span><div class="bar"><i style="width:${pct(nc, CASES.length)}%"></i></div></a>
+      <a class="stat" href="#quiz"><b>${STORE.quiz.best}%</b><span>meilleur score au quiz</span><div class="bar"><i style="width:${STORE.quiz.best}%"></i></div></a>
+    </div>
+    <p class="small muted">La progression est enregistrée sur cet appareil uniquement.</p>
+  </section>
+  <section class="stack">
+    <h2>Le parcours conseillé</h2>
+    <div class="path">
+      <a href="#lecons"><span><b>Les leçons</b><br><span class="muted small">Physiologie, CONTE de BAVaRDS, décélérations, types d'hypoxie, ABCDE, FIGO, auscultation.</span></span></a>
+      <a href="#traces"><span><b>Lire un tracé</b><br><span class="muted small">Analysez ${EX.length} tracés : base, variabilité, décélérations, classification.</span></span></a>
+      <a href="#quiz"><span><b>Le quiz</b><br><span class="muted small">${Q.length} questions corrigées et expliquées, par thème.</span></span></a>
+      <a href="#cas"><span><b>Les cas cliniques</b><br><span class="muted small">${CASES.length} situations de terrain, décision par décision.</span></span></a>
+    </div>
+  </section>
+  <div class="note info"><b>Utilisation hors connexion.</b> Le fichier de l'application peut être partagé (WhatsApp, clé USB, e-mail) et ouvert dans le navigateur du téléphone ou de l'ordinateur, sans internet.</div>
+  <div class="note">Outil de formation. Les doses et les délais de surveillance doivent suivre le protocole de votre service et les recommandations nationales.</div>
+  </div>`;
+}
+
+/* ---- Leçons ---- */
+function vLessons(){
+  view().innerHTML = `<div class="stack-lg"><div class="stack"><span class="eyebrow">Leçons</span><h1>Comprendre avant d'interpréter</h1><p class="lead">Chaque leçon se lit en moins d'un quart d'heure et finit par l'essentiel à retenir.</p></div>
+  <div class="grid">${LESSONS.map((l, i) => `<a class="card" href="#lecon-${l.id}"><span class="meta"><span class="mono">Leçon ${i + 1}</span>· ${l.dur} ${done(STORE.lessons[l.id])}</span><h3>${l.title}</h3><p class="muted small">${l.sum}</p></a>`).join('')}</div></div>`;
+}
+function vLesson(id){
+  const i = LESSONS.findIndex(l => l.id === id); if (i < 0) return vLessons();
+  const l = LESSONS[i], prev = LESSONS[i - 1], next = LESSONS[i + 1];
+  view().innerHTML = `<article class="stack-lg">
+  <a class="back" href="#lecons">← Toutes les leçons</a>
+  <header class="stack"><span class="eyebrow">Leçon ${i + 1} sur ${LESSONS.length} · ${l.dur}</span><h1>${l.title}</h1><p class="lead">${l.sum}</p></header>
+  <div class="prose">${l.html()}</div>
+  <section class="keybox"><h3>À retenir</h3><ul>${l.keys.map(k => `<li>${k}</li>`).join('')}</ul></section>
+  <div class="spread">
+    ${prev ? `<a class="btn ghost" href="#lecon-${prev.id}">← ${prev.title}</a>` : '<span></span>'}
+    ${next ? `<a class="btn" href="#lecon-${next.id}" id="nextLesson">Leçon suivante : ${next.title} →</a>` : `<a class="btn" href="#traces" id="nextLesson">Passer aux tracés →</a>`}
+  </div></article>`;
+  STORE.lessons[l.id] = 1; saveStore();
+}
+
+/* ---- Atelier de tracés ---- */
+function vTraces(){
+  view().innerHTML = `<div class="stack-lg"><div class="stack"><span class="eyebrow">Lire un tracé</span><h1>${EX.length} tracés à interpréter</h1><p class="lead">Lisez chaque tracé avec la grille CONTE de BAVaRDS, de la Base à la Synthèse. La correction donne le mécanisme, le stade ABCDE et la conduite à tenir.</p></div>
+  <div class="grid">${EX.map((e, i) => `<a class="card" href="#trace-${i + 1}"><span class="meta"><span class="mono">Tracé ${i + 1}</span>${lvlPill(e.lvl)} ${done(STORE.traces[i + 1])}</span><p class="small">${e.ctx}</p></a>`).join('')}</div></div>`;
+}
+function vTrace(n){
+  const e = EX[n - 1]; if (!e) return vTraces();
+  const sel = {};
+  view().innerHTML = `<div class="stack-lg">
+  <a class="back" href="#traces">← Tous les tracés</a>
+  <header class="stack"><span class="meta"><span class="mono">Tracé ${n} sur ${EX.length}</span>${lvlPill(e.lvl)}</span><h1>Que montre ce tracé ?</h1></header>
+  <div class="scene"><span class="setting">CONTExte</span><p>${e.ctx}</p></div>
+  ${renderCTG(P[e.p])}
+  <section class="qcard" id="form">${FIELDS.map(f => `<div class="field"><b id="lab-${f.k}">${f.label}</b><div class="chips" role="group" aria-labelledby="lab-${f.k}">${f.opts.map(([v, t]) => `<button type="button" class="chip" data-f="${f.k}" data-v="${v}" aria-pressed="false">${t}</button>`).join('')}</div></div>`).join('')}
+  <div class="row"><button class="btn" id="check" disabled>Vérifier mon analyse</button><span class="small muted" id="hint">Choisissez une réponse par ligne.</span></div></section>
+  <div id="result"></div>
+  <div class="spread">${n > 1 ? `<a class="btn ghost" href="#trace-${n - 1}">← Tracé précédent</a>` : '<span></span>'}${n < EX.length ? `<a class="btn ghost" href="#trace-${n + 1}">Tracé suivant →</a>` : `<a class="btn ghost" href="#cas">Passer aux cas cliniques →</a>`}</div>
+  </div>`;
+  const form = document.getElementById('form'), btn = document.getElementById('check');
+  form.addEventListener('click', ev => { const c = ev.target.closest('.chip'); if (!c || form.dataset.locked) return;
+    form.querySelectorAll(`.chip[data-f="${c.dataset.f}"]`).forEach(x => x.setAttribute('aria-pressed', x === c ? 'true' : 'false'));
+    sel[c.dataset.f] = c.dataset.v; btn.disabled = Object.keys(sel).length < FIELDS.length; });
+  btn.addEventListener('click', () => {
+    form.dataset.locked = '1'; btn.disabled = true; let good = 0;
+    for (const f of FIELDS){ const ans = [].concat(e.a[f.k]); const ok = ans.includes(sel[f.k]); if (ok) good++;
+      form.querySelectorAll(`.chip[data-f="${f.k}"]`).forEach(x => { if (ans.includes(x.dataset.v)) x.classList.add('right'); else if (x.dataset.v === sel[f.k]) x.classList.add('wrong'); }); }
+    document.getElementById('hint').textContent = `${good} sur ${FIELDS.length} correct${good > 1 ? 's' : ''}.`;
+    document.getElementById('result').innerHTML = `<div class="stack"><div class="fb ${good === FIELDS.length ? 'ok' : 'info'}"><b class="t">${good === FIELDS.length ? 'Analyse juste' : 'Correction'}</b>${e.exp}</div><div class="fb info"><b class="t">Stade ABCDE</b>${e.abcde}</div><div class="fb info"><b class="t">Conduite</b>${e.act}</div></div>`;
+    STORE.traces[n] = good; saveStore();
+  });
+}
+
+/* ---- Quiz ---- */
+let QZ = null;
+function vQuiz(){
+  if (QZ && QZ.active) return renderQuizQ();
+  const counts = {}; Q.forEach(q => counts[q.th] = (counts[q.th] || 0) + 1);
+  view().innerHTML = `<div class="stack-lg"><div class="stack"><span class="eyebrow">Quiz</span><h1>Testez vos connaissances</h1><p class="lead">Séries de 10 questions tirées au hasard. Chaque réponse est expliquée.</p></div>
+  <section class="qcard"><div class="field"><b id="lab-th">Thème</b><div class="chips" role="group" aria-labelledby="lab-th" id="themes">
+  <button type="button" class="chip" data-th="all" aria-pressed="true">Tous les thèmes (${Q.length})</button>
+  ${Object.entries(THEMES).map(([k, t]) => `<button type="button" class="chip" data-th="${k}" aria-pressed="false">${t} (${counts[k] || 0})</button>`).join('')}</div></div>
+  <div class="row"><button class="btn" id="start">Commencer une série</button>${STORE.quiz.runs ? `<span class="small muted">${STORE.quiz.runs} série${STORE.quiz.runs > 1 ? 's' : ''} faite${STORE.quiz.runs > 1 ? 's' : ''}, meilleur score ${STORE.quiz.best} %</span>` : ''}</div></section></div>`;
+  let th = 'all';
+  document.getElementById('themes').addEventListener('click', ev => { const c = ev.target.closest('.chip'); if (!c) return; th = c.dataset.th; document.querySelectorAll('#themes .chip').forEach(x => x.setAttribute('aria-pressed', x === c ? 'true' : 'false')); });
+  document.getElementById('start').addEventListener('click', () => {
+    const pool = Q.filter(q => th === 'all' || q.th === th);
+    const qs = shuffle(pool).slice(0, 10).map(q => { const order = shuffle(q.o.map((_, i) => i)); return { q:q.q, th:q.th, e:q.e, o:order.map(i => q.o[i]), a:order.indexOf(q.a) }; });
+    QZ = { active:true, qs, i:0, res:[], th }; renderQuizQ(); });
+}
+function renderQuizQ(){
+  const z = QZ, q = z.qs[z.i];
+  if (!q) return renderQuizEnd();
+  view().innerHTML = `<div class="stack-lg"><div class="spread"><a class="back" href="#quiz" id="quitQ">← Quitter la série</a><span class="mono small">Question ${z.i + 1}/${z.qs.length}</span></div>
+  <div class="progress">${z.qs.map((_, i) => `<i class="${i < z.res.length ? (z.res[i] ? 'ok' : 'bad') : i === z.i ? 'on' : ''}"></i>`).join('')}</div>
+  <section class="qcard"><span class="pill">${THEMES[q.th]}</span><h2>${q.q}</h2><div class="opts" id="opts">${q.o.map((t, i) => `<button type="button" class="opt" data-i="${i}">${t}</button>`).join('')}</div><div id="fb"></div></section></div>`;
+  document.getElementById('quitQ').addEventListener('click', ev => { ev.preventDefault(); QZ = null; route(); });
+  document.getElementById('opts').addEventListener('click', ev => { const b = ev.target.closest('.opt'); if (!b || b.disabled) return;
+    const i = +b.dataset.i, ok = i === q.a; z.res.push(ok);
+    document.querySelectorAll('#opts .opt').forEach(x => { x.disabled = true; if (+x.dataset.i === q.a) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
+    document.getElementById('fb').innerHTML = `<div class="stack"><div class="fb ${ok ? 'ok' : 'bad'}"><b class="t">${ok ? 'Bonne réponse' : 'Ce n\'est pas la bonne réponse'}</b>${q.e}</div><div><button class="btn" id="nextQ">${z.i + 1 < z.qs.length ? 'Question suivante' : 'Voir mon score'}</button></div></div>`;
+    const nb = document.getElementById('nextQ'); nb.focus(); nb.addEventListener('click', () => { z.i++; renderQuizQ(); window.scrollTo(0, 0); });
+  });
+}
+function renderQuizEnd(){
+  const z = QZ, good = z.res.filter(Boolean).length, pct = Math.round(100 * good / z.qs.length);
+  STORE.quiz.runs++; STORE.quiz.best = Math.max(STORE.quiz.best, pct); saveStore();
+  const missed = z.qs.filter((q, i) => !z.res[i]);
+  QZ = null;
+  view().innerHTML = `<div class="stack-lg"><section class="qcard"><span class="eyebrow">Résultat</span><div class="score-big">${good}/${z.qs.length}</div>
+  <p>${pct >= 80 ? 'Très bon résultat. Passez aux cas cliniques pour appliquer ces notions.' : pct >= 50 ? 'Bonne base. Relisez les explications des questions manquées.' : 'Reprenez les leçons correspondantes, puis refaites une série.'}</p>
+  <div class="row"><a class="btn" href="#quiz" id="again">Nouvelle série</a><a class="btn ghost" href="#cas">Cas cliniques</a></div></section>
+  ${missed.length ? `<section class="stack"><h2>À revoir</h2>${missed.map(q => `<div class="card stack"><b>${q.q}</b><p class="small"><span class="pill ok">Réponse</span> ${q.o[q.a]}</p><p class="small muted">${q.e}</p></div>`).join('')}</section>` : ''}</div>`;
+  document.getElementById('again').addEventListener('click', ev => { if (location.hash === '#quiz'){ ev.preventDefault(); route(); } });
+}
+
+/* ---- Cas cliniques ---- */
+function vCases(){
+  view().innerHTML = `<div class="stack-lg"><div class="stack"><span class="eyebrow">Cas cliniques</span><h1>Décider dans nos conditions de travail</h1><p class="lead">Chaque cas avance décision par décision. Une mauvaise réponse est expliquée, puis vous continuez.</p></div>
+  <div class="grid">${CASES.map(c => `<a class="card" href="#cas-${c.id}"><span class="meta">${lvlPill(c.lvl)} ${done(STORE.cases[c.id] != null)}</span><h3>${c.title}</h3><p class="small muted">${c.place}</p></a>`).join('')}</div></div>`;
+}
+function vCase(id){
+  const c = CASES.find(x => x.id === id); if (!c) return vCases();
+  const st = { i:0, firstOk:0 };
+  const shell = () => `<div class="stack-lg"><a class="back" href="#cas">← Tous les cas</a>
+    <header class="stack"><span class="meta">${lvlPill(c.lvl)}</span><h1>${c.title}</h1></header>
+    <div class="scene"><span class="setting">${c.place}</span><p>${c.intro}</p></div>
+    <div class="progress" id="cprog"></div><div id="steps" class="stack-lg"></div></div>`;
+  view().innerHTML = shell();
+  const steps = document.getElementById('steps');
+  const prog = () => { document.getElementById('cprog').innerHTML = c.steps.map((_, i) => `<i class="${i < st.i ? 'ok' : i === st.i ? 'on' : ''}"></i>`).join(''); };
+  function step(){
+    prog();
+    if (st.i >= c.steps.length){
+      STORE.cases[c.id] = st.firstOk; saveStore();
+      const box = document.createElement('section'); box.className = 'stack';
+      box.innerHTML = `<div class="qcard"><span class="eyebrow">Cas terminé</span><p><b>${st.firstOk} décision${st.firstOk > 1 ? 's' : ''} juste${st.firstOk > 1 ? 's' : ''} du premier coup sur ${c.steps.length}.</b></p></div><section class="keybox"><h3>À retenir</h3><ul>${c.keys.map(k => `<li>${k}</li>`).join('')}</ul></section>
+      <div class="row">${(() => { const j = CASES.indexOf(c); return CASES[j + 1] ? `<a class="btn" href="#cas-${CASES[j + 1].id}">Cas suivant : ${CASES[j + 1].title} →</a>` : '<a class="btn" href="#quiz">Faire un quiz →</a>'; })()}<a class="btn ghost" href="#cas">Tous les cas</a></div>`;
+      steps.appendChild(box); return;
+    }
+    const s = c.steps[st.i], el = document.createElement('section'); el.className = 'qcard';
+    const order = shuffle(s.o.map((_, i) => i));
+    el.innerHTML = `<span class="mono small muted">Étape ${st.i + 1} sur ${c.steps.length}</span><p>${s.txt}</p>${s.trace ? renderCTG(P[s.trace]) : ''}${s.ia ? renderIA(s.ia) : ''}<h3>${s.q}</h3><div class="opts">${order.map(i => `<button type="button" class="opt" data-i="${i}">${s.o[i].t}</button>`).join('')}</div><div class="cfb"></div>`;
+    steps.appendChild(el);
+    let tries = 0;
+    el.querySelector('.opts').addEventListener('click', ev => { const b = ev.target.closest('.opt'); if (!b || b.disabled) return;
+      const o = s.o[+b.dataset.i]; tries++;
+      b.classList.add(o.ok ? 'right' : 'wrong'); b.disabled = true;
+      const fb = el.querySelector('.cfb');
+      if (o.ok){ if (tries === 1) st.firstOk++;
+        el.querySelectorAll('.opt').forEach(x => x.disabled = true);
+        fb.innerHTML = `<div class="stack"><div class="fb ok"><b class="t">Bonne décision</b>${o.fb}</div><div><button class="btn">Continuer</button></div></div>`;
+        const nb = fb.querySelector('.btn'); nb.focus();
+        nb.addEventListener('click', () => { nb.remove(); st.i++; step(); steps.lastElementChild.scrollIntoView({ behavior:'smooth', block:'start' }); });
+      } else { fb.innerHTML = `<div class="fb bad"><b class="t">Pas la meilleure décision</b>${o.fb} Essayez une autre réponse.</div>`; }
+    });
+  }
+  step();
+}
+
+/* ---- Aide-mémoire ---- */
+let timerId = null;
+function vMemo(){
+  view().innerHTML = `<div class="stack-lg"><div class="stack"><span class="eyebrow">Aide-mémoire</span><h1>L'essentiel en salle de naissance</h1><p class="lead">À garder ouvert pendant la garde.</p></div>
+  <section class="stack"><h2>CONTE de BAVaRDS</h2><p class="muted small">Cochez au fur et à mesure de votre lecture.</p><ul class="check-list" id="cl">${['CONTExte : terme, antécédents, pathologie maternelle ou fœtale, saignement, fièvre, analgésie, liquide, avancement du travail, ocytocine','B : Base, et sa variation depuis l\'entrée en salle','A : Accélérations présentes ou absentes','Va : Variabilité','R : Ralentissements : type, durée, fréquence, mécanisme baro- ou chémoréflexe','D : Dynamique utérine : CU par 10 min, durée, tonus, temps de repos','S : Synthèse : risque d\'acidose, classification FIGO (ou CNGOF), stade ABCDE, décision et heure de réévaluation'].map((t, i) => `<li><label for="cl${i}"><input type="checkbox" id="cl${i}"><span>${t}</span></label></li>`).join('')}</ul><div><button class="btn ghost" id="clr">Tout décocher</button></div></section>
+  <section class="stack"><h2>Approche ABCDE</h2>${ABCDE_HTML}</section>
+  <section class="stack"><h2>Classification FIGO 2015</h2>${FIGO_TABLE}</section>
+  <section class="stack"><h2>Chronomètre de décélération prolongée</h2><p class="muted small">Lancez-le au début de la décélération : l'étape de la règle 3-6-9-12-15 s'allume.</p>
+    <div class="qcard"><div class="spread"><div class="timer" id="tm" aria-live="polite">00:00</div><div class="row"><button class="btn" id="tgo">Démarrer</button><button class="btn ghost" id="tre">Remettre à zéro</button></div></div><div id="rule">${RULE_HTML}</div></div></section>
+  <section class="stack"><h2>Types d'hypoxie</h2><div class="tbl-wrap"><table><thead><tr><th>Type</th><th>Sur le tracé</th><th>Rythme de baisse du pH</th><th>Conduite</th></tr></thead><tbody>
+    <tr><td><b>Aiguë</b></td><td>Décélération prolongée brutale sous 80 bpm, plus de 3 min</td><td>0,01 par minute</td><td>Exclure procidence, HRP, rupture ; corriger ; 3-6-9-12-15</td></tr>
+    <tr><td><b>Subaiguë</b></td><td>Moins de 30 s à la base, plus de 90 s en décélération</td><td>0,01 toutes les 2 à 3 min</td><td>Arrêt ocytocine, pause des poussées ; naissance si pas d'amélioration</td></tr>
+    <tr><td><b>Progressive</b></td><td>Décélérations, perte des accélérations, hausse de base, puis perte de variabilité</td><td>Lent, puis accéléré à la décompensation</td><td>Corriger la cause ; naissance si la variabilité se perd</td></tr>
+    <tr><td><b>Chronique</b></td><td>Base haute, variabilité absente, petites décélérations, pas de cycles dès l'admission</td><td>Réserves déjà épuisées</td><td>Naissance rapide, pas d'épreuve de travail</td></tr></tbody></table></div></section>
+  <section class="stack"><h2>Réanimation intra-utérine</h2><ul class="check-list">${['Décubitus latéral gauche (sinon droit, genu-pectoral)','Arrêter l\'ocytocine, retirer la prostaglandine','Tocolyse si hyperstimulation, selon le protocole','Remplissage 1 L (prudence si prééclampsie)','Corriger une hypotension','Suspendre les poussées en deuxième phase','Toucher vaginal : procidence, dilatation, hauteur','Pas d\'oxygène systématique'].map((t, i) => `<li><label for="ri${i}"><input type="checkbox" id="ri${i}"><span>${t}</span></label></li>`).join('')}</ul></section>
+  <section class="stack"><h2>Auscultation intermittente</h2><div class="card prose small"><ul><li>Bas risque vérifié, mouvements fœtaux notés.</li><li>Pinard ou Doppler, 1 minute complète, juste après une contraction.</li><li>Pouls maternel pris et noté à chaque fois.</li><li>Un seul chiffre sur le partogramme.</li><li>Selon le manuel : toutes les 15 min en phase active, toutes les 5 min en deuxième phase (ou rythme du protocole national).</li><li>Alarme : décélération, base qui monte, base hors 110 à 160, « accélérations » après chaque contraction.</li></ul></div></section>
+  <section class="stack"><h2>Signes qui doivent faire transférer tôt</h2><div class="card prose small"><ul><li>Ligne de base qui monte, accélérations qui disparaissent.</li><li>Décélérations répétitives malgré la réanimation intra-utérine.</li><li>Tracé d'hypoxie chronique à l'admission.</li><li>Fièvre avec tachycardie fœtale, méconium épais avec anomalies.</li><li>Saignement, utérus cicatriciel avec anomalie, stagnation avec anomalies.</li></ul></div></section>
+  <section class="stack" id="ressources"><h2>Ressources</h2>${RESSOURCES_HTML}</section>
+  </div>`;
+  document.getElementById('clr').addEventListener('click', () => document.querySelectorAll('#cl input').forEach(i => i.checked = false));
+  let t0 = null; const tm = document.getElementById('tm'), go = document.getElementById('tgo');
+    const tick = () => { const s = Math.floor((Date.now() - t0) / 1000); tm.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    const m = s / 60, idx = m < 3 ? 0 : m < 6 ? 1 : m < 9 ? 2 : m < 12 ? 3 : 4; document.querySelectorAll('#rule .rule div').forEach((d, i) => d.classList.toggle('on', i === idx)); };
+  if (timerId) { clearInterval(timerId); timerId = null; }
+  go.addEventListener('click', () => { if (timerId){ clearInterval(timerId); timerId = null; go.textContent = 'Reprendre'; return; } if (!t0) t0 = Date.now(); else t0 = Date.now() - (parseTm()); timerId = setInterval(tick, 250); tick(); go.textContent = 'Pause'; });
+  const parseTm = () => { const [a, b] = tm.textContent.split(':').map(Number); return (a * 60 + b) * 1000; };
+  document.getElementById('tre').addEventListener('click', () => { if (timerId) clearInterval(timerId); timerId = null; t0 = null; tm.textContent = '00:00'; go.textContent = 'Démarrer'; document.querySelectorAll('#rule .rule div').forEach(d => d.classList.remove('on')); });
+}
+
+/* ---- Routeur ---- */
+function route(){
+  const h = (location.hash || '#garde').slice(1);
+  if (timerId && h !== 'memo'){ clearInterval(timerId); timerId = null; }
+  let m;
+  if (h === 'lecons'){ setNav('lecons'); vLessons(); }
+  else if ((m = h.match(/^lecon-(.+)$/))){ setNav('lecons'); vLesson(m[1]); }
+  else if (h === 'traces'){ setNav('traces'); vTraces(); }
+  else if ((m = h.match(/^trace-(\d+)$/))){ setNav('traces'); vTrace(+m[1]); }
+  else if (h === 'quiz'){ setNav('quiz'); vQuiz(); }
+  else if (h === 'cas'){ setNav('cas'); vCases(); }
+  else if ((m = h.match(/^cas-(.+)$/))){ setNav('cas'); vCase(m[1]); }
+  else if (h === 'memo'){ setNav('memo'); vMemo(); }
+  else if (h === 'garde'){ setNav(''); vCover(); }
+  else { setNav('accueil'); vHome(); }
+  window.scrollTo(0, 0);
+}
+(function(){ const st = document.getElementById('static'); if (st) st.remove(); })();
+buildNav();
+window.addEventListener('hashchange', route);
+route();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); }); }
+</script>
+</body>
+</html>
