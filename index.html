@@ -277,6 +277,34 @@ details p+p{margin-top:6px}
 }
 #scroller{display:block}
 
+
+/* Page de garde animée (écran seulement) */
+@media screen{
+  .cover2.anim .book{animation:cvIn .9s cubic-bezier(.2,.8,.2,1) both}
+  .cover2.anim .book-top{animation:cvUp .7s .35s both}
+  .cover2.anim .book-title h1{animation:cvUp .8s .5s both}
+  .cover2.anim .book-title p{animation:cvUp .8s .7s both}
+  .cover2.anim .book-strip{position:relative;animation:cvFade .6s .8s both}
+  .cover2.anim .book-strip::after{content:"";position:absolute;top:0;bottom:0;width:3px;left:0;background:linear-gradient(#e8735f,#e8735f);box-shadow:0 0 12px 3px rgba(232,115,95,.55);animation:cvSweep 3.2s .9s ease-in-out forwards;opacity:0}
+  .cover2.anim .book-tags li{animation:cvPop .5s both}
+  .cover2.anim .book-tags li:nth-child(1){animation-delay:2.4s}.cover2.anim .book-tags li:nth-child(2){animation-delay:2.55s}.cover2.anim .book-tags li:nth-child(3){animation-delay:2.7s}.cover2.anim .book-tags li:nth-child(4){animation-delay:2.85s}
+  .cover2.anim .book-author{animation:cvUp .8s 3s both}
+  .cover2.anim .book-qr{animation:cvPop .6s 3.3s both}
+  .cover2.anim .cover2-side>*{animation:cvUp .7s both}
+  .cover2.anim .cover2-side>*:nth-child(1){animation-delay:1s}.cover2.anim .cover2-side>*:nth-child(2){animation-delay:1.2s}.cover2.anim .cover2-side>*:nth-child(3){animation-delay:3.4s}
+  .cover-logos{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .cover-logos img{height:52px;width:auto;border-radius:8px}
+  .cover-logos img.ucad{width:52px;border-radius:50%;box-shadow:0 0 0 2px #fff}
+  .cover-logos img.centre{background:#fff;padding:3px;height:44px}
+  .cover2.anim .btn.pulse{animation:cvUp .7s 3.4s both, cvPulse 2s 4.4s ease-in-out infinite}
+}
+@keyframes cvIn{from{opacity:0;transform:translateY(24px) rotate(-2deg) scale(.96)}to{opacity:1;transform:none}}
+@keyframes cvUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes cvFade{from{opacity:0}to{opacity:1}}
+@keyframes cvPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes cvSweep{0%{left:0;opacity:1}95%{opacity:1}100%{left:calc(100% - 3px);opacity:0}}
+@keyframes cvPulse{50%{box-shadow:0 0 0 8px rgba(76,192,173,.25)}}
+
 /* Écran d'ouverture animé */
 .splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:max(24px,env(safe-area-inset-top,0px)) 20px max(24px,env(safe-area-inset-bottom,0px));
   background:radial-gradient(120% 80% at 50% 30%,#17564f 0%,#0f3d39 55%,#0a2a27 100%);color:#eef3f1;text-align:center;cursor:pointer;transition:opacity .6s ease,visibility .6s}
@@ -1153,13 +1181,15 @@ function bookCover(){
   </div></div>`;
 }
 function vCover(){
-  view().innerHTML = `<section class="cover2">
+  view().innerHTML = `<section class="cover2 anim">
     ${bookCover()}
     <div class="stack cover2-side">
+      <div class="cover-logos"><img class="ucad" src="${LOGO_UCAD}" alt="Sceau de l'Université Cheikh Anta Diop de Dakar"><img class="centre" src="${LOGO_CENTRE}" alt="Centre de santé Philippe Maguilen Senghor"></div>
       <span class="eyebrow">Formation à la surveillance fœtale</span>
       <p class="lead">Leçons courtes, tracés à interpréter, quiz corrigés et cas cliniques de terrain, avec les méthodes CONTE de BAVaRDS et ABCDE.</p>
-      <div class="row"><a class="btn" href="#accueil">Ouvrir le livre →</a><a class="btn ghost" href="#lecons">Voir les leçons</a></div>
+      <div class="row"><a class="btn pulse" href="#accueil">Ouvrir le livre →</a><a class="btn ghost" href="#lecons">Voir les leçons</a></div>
     </div></section>`;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.cover2 .book-strip svg path').forEach(p => { try { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.getBoundingClientRect(); p.style.transition = 'stroke-dashoffset 3.2s ease-in-out .9s'; requestAnimationFrame(() => { p.style.strokeDashoffset = 0; }); } catch (e) {} });
 }
 /* ---- Accueil ---- */
 function vHome(){
@@ -1168,6 +1198,7 @@ function vHome(){
   view().innerHTML = `<div class="stack-lg">
   <section class="hero">
     <div class="stack">
+      <div class="cover-logos"><img class="ucad" src="${LOGO_UCAD}" alt="Sceau de l'Université Cheikh Anta Diop de Dakar"><img class="centre" src="${LOGO_CENTRE}" alt="Centre de santé Philippe Maguilen Senghor"></div>
       <span class="eyebrow">Formation à la surveillance fœtale</span>
       <h1>Lire le rythme cardiaque fœtal, et savoir quoi faire</h1>
       <p class="lead">Des leçons courtes, des tracés à interpréter, un quiz et des cas cliniques pensés pour nos salles de naissance : auscultation au Pinard, une seule machine, bloc parfois loin.</p>
